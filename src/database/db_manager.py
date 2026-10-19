@@ -272,7 +272,7 @@ class DatabaseManager:
         """Seeds default active examination session."""
         cursor.execute("""
         INSERT OR IGNORE INTO exam_sessions (session_id, candidate_id, exam_title, total_duration_minutes, time_remaining_seconds, session_status, candidate_integrity_index, proctoring_risk_indicator, risk_level)
-        VALUES ('EG-2026-09-23-000001', 'STUDENT_001', 'PRJ 137 Computer Science & Engineering Final Evaluation', 60, 2700, 'ACTIVE', 95, 5, 'LOW');
+        VALUES ('EG-2026-09-23-000001', 'STUDENT_001', 'PRJ 137 Computer Science & Engineering Final Evaluation', 60, 3600, 'ACTIVE', 95, 5, 'LOW');
         """)
 
     # --- Authentication & Users ---
