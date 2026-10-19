@@ -49,6 +49,8 @@ app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 login_attempts = {} # ip -> {'count': int, 'locked_until': float}
 
 def is_ip_rate_limited(ip):
+    if ip in ['127.0.0.1', 'localhost', '::1']:
+        return False, 0
     rec = login_attempts.get(ip)
     if not rec:
         return False, 0
