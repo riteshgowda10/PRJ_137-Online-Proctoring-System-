@@ -237,13 +237,34 @@
                             <!-- Error & Permission Helper Banner -->
                             <div id="cam-error-box" class="hidden bg-rose-950/40 border border-rose-500/30 p-2.5 rounded-lg space-y-1.5">
                                 <p id="cam-error-msg" class="text-[11px] text-rose-300 leading-tight font-medium"></p>
-                                <div class="text-[10px] text-slate-400 bg-slate-900/80 p-2 rounded border border-slate-800 space-y-1">
-                                    <div class="font-bold text-amber-300 flex items-center gap-1">
+                                <div class="text-[10px] text-slate-400 bg-slate-900/80 p-2 rounded border border-slate-800 space-y-1.5">
+                                    <div class="font-bold text-amber-300 flex items-center gap-1 mb-1">
                                         <i class="fa-solid fa-circle-info"></i> How to grant camera permission:
                                     </div>
                                     <p>1. In Chrome/Edge, click the <strong>Lock / Tune icon</strong> <i class="fa-solid fa-lock text-cyan-400"></i> on the left side of your browser URL bar.</p>
                                     <p>2. Set <strong>Camera</strong> to <span class="text-emerald-400 font-bold">Allow</span>.</p>
-                                    <p>3. In Windows, ensure <em>Settings > Privacy > Camera > 'Allow apps access'</em> is enabled.</p>
+                                    <p>3. In Windows, ensure <em>Settings &gt; Privacy &gt; Camera &gt; 'Allow apps access'</em> is enabled.</p>
+                                    <!-- Antigravity notice -->
+                                    <div class="mt-1.5 pt-1.5 border-t border-slate-700 space-y-1">
+                                        <div class="font-bold text-purple-300 flex items-center gap-1">
+                                            <i class="fa-solid fa-robot text-purple-400"></i> Background App Requirement:
+                                        </div>
+                                        <p class="text-slate-300 leading-relaxed">
+                                            <span class="text-purple-300 font-semibold">Antigravity must remain running</span> — it hosts the local exam server that powers this session.
+                                            You <strong class="text-rose-300">do not</strong> need to close Antigravity.
+                                        </p>
+                                        <p class="leading-relaxed">
+                                            Please close <strong class="text-amber-300">all other background apps</strong> that may be using your camera
+                                            (Zoom, Teams, Skype, Google Meet, OBS, Discord, Snap Camera, etc.) before retrying.
+                                        </p>
+                                        <div class="flex items-start gap-1.5 bg-purple-950/40 border border-purple-500/30 rounded p-1.5 mt-1">
+                                            <i class="fa-solid fa-shield-check text-purple-400 mt-0.5 flex-shrink-0"></i>
+                                            <span class="text-purple-200">
+                                                <strong>Keep open:</strong> Antigravity (exam host) &nbsp;|&nbsp;
+                                                <strong class="text-rose-300">Close:</strong> All other camera-using apps
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                                 <button onclick="enableVirtualCamera()" class="w-full mt-1 py-1.5 bg-gradient-to-r from-purple-900 to-indigo-900 hover:from-purple-800 hover:to-indigo-800 text-purple-200 border border-purple-500/40 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
                                     <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Use Virtual / Simulation Camera Mode
@@ -483,7 +504,7 @@
                 } else if (lastErr && (lastErr.name === 'NotFoundError' || lastErr.name === 'DevicesNotFoundError')) {
                     explanation = "Hardware Not Found: No physical webcam device detected on this computer. You can use Simulation Camera mode below.";
                 } else if (lastErr && (lastErr.name === 'NotReadableError' || lastErr.name === 'TrackStartError')) {
-                    explanation = "Camera In Use: Your camera is currently locked by another application (Zoom, Teams, etc.). Close other apps or use Simulation Camera.";
+                    explanation = "Camera In Use: Your camera is locked by another application. Close ALL other background apps (Zoom, Teams, Skype, OBS, Discord, Snap Camera, etc.) — but keep Antigravity open, it hosts your exam server. Then click Retry.";
                 }
 
                 errMsg.textContent = explanation;
