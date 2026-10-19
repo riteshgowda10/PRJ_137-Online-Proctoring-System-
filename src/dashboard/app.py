@@ -35,6 +35,7 @@ from utils.screenshot_utils import ViolationCapturer
 from reporting.report_generator import ReportGenerator
 
 app = Flask(__name__, template_folder='templates')
+app.config['TEMPLATES_AUTO_RELOAD'] = True
 
 # Load configuration
 config_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../config/config.yaml'))
@@ -239,7 +240,7 @@ def calculate_precision_malpractice_score():
             is_inlier = iso_model.predict(b_scaled)[0]  # 1: Normal, -1: Anomaly
             dec_score = iso_model.decision_function(b_scaled)[0]
             
-            proctor_state['behavioral_anomaly'] = (is_inlier == -1)
+            proctor_state['behavioral_anomaly'] = bool(is_inlier == -1)
             proctor_state['anomaly_score'] = round(float(dec_score), 3)
             if is_inlier == -1:
                 contributors.append({'event': 'AI Anomaly Detector: Irregular Behavioral Pattern', 'delta': 15})
@@ -523,10 +524,10 @@ def get_stats():
         'screenshot_attempts': proctor_state['screenshot_attempts'],
         'multi_person_warnings': proctor_state['multi_person_warnings'],
         'keystroke_velocity': proctor_state['keystroke_velocity'],
-        'ml_risk_level': proctor_state.get('ml_risk_level', 'LOW'),
-        'ml_confidence': proctor_state.get('ml_confidence', 95.0),
-        'behavioral_anomaly': proctor_state.get('behavioral_anomaly', False),
-        'anomaly_score': proctor_state.get('anomaly_score', 0.0),
+        'ml_risk_level': str(proctor_state.get('ml_risk_level', 'LOW')),
+        'ml_confidence': float(proctor_state.get('ml_confidence', 95.0)),
+        'behavioral_anomaly': bool(proctor_state.get('behavioral_anomaly', False)),
+        'anomaly_score': float(proctor_state.get('anomaly_score', 0.0)),
         'last_alert': datetime.now().strftime("%H:%M:%S")
     })
 
