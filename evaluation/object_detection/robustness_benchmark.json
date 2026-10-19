@@ -1,0 +1,52 @@
+{
+  "model_name": "YOLOv8n (COCO Proctoring Configured)",
+  "target_classes": [
+    "cell_phone",
+    "laptop",
+    "book",
+    "person"
+  ],
+  "class_thresholds": {
+    "cell_phone": 0.35,
+    "laptop": 0.4,
+    "book": 0.38,
+    "person": 0.45
+  },
+  "average_latency_ms": 44.32,
+  "throughput_fps": 22.6,
+  "environment_results": {
+    "standard": {
+      "enhanced_applied": false,
+      "detected_objects": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "latency_ms": 62.2
+    },
+    "low_light": {
+      "enhanced_applied": true,
+      "detected_objects": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "latency_ms": 42.0
+    },
+    "glare": {
+      "enhanced_applied": true,
+      "detected_objects": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "latency_ms": 36.3
+    },
+    "noisy": {
+      "enhanced_applied": false,
+      "detected_objects": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "latency_ms": 36.8
+    }
+  },
+  "benchmark_timestamp": "2026-10-19T15:59:14"
+}

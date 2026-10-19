@@ -279,6 +279,33 @@ def calculate_precision_malpractice_score():
         except Exception:
             pass
 
+    # Live ML Model 2 Inference: Head Pose & Gaze Deviation Classifier
+    if ml_models.get('gaze_model'):
+        try:
+            gaze_code_map = {'Center': 0, 'Left': 1, 'Right': 2, 'Down': 3}
+            g_code = gaze_code_map.get(proctor_state.get('gaze_direction', 'Center'), 0)
+            
+            gaze_feat = np.array([[
+                float(proctor_state.get('head_yaw', 0)),
+                float(proctor_state.get('head_pitch', 0)),
+                float(proctor_state.get('head_roll', 0)),
+                float(proctor_state.get('eye_ratio', 0.3)),
+                float(g_code)
+            ]])
+            
+            gaze_pipe = ml_models['gaze_model']['model']
+            g_pred = gaze_pipe.predict(gaze_feat)[0]
+            g_proba = gaze_pipe.predict_proba(gaze_feat)[0]
+            
+            is_deviated = (g_pred == 1 or g_pred == 'deviated')
+            proctor_state['ml_gaze_deviated'] = bool(is_deviated)
+            proctor_state['ml_gaze_confidence'] = round(float(np.max(g_proba)) * 100, 1)
+            
+            if is_deviated and proctor_state['gaze_direction'] != 'Center':
+                contributors.append({'event': f"ML Model 2: Head/Gaze Deviation Detected ({proctor_state['head_pose']})", 'delta': 12})
+        except Exception:
+            pass
+
     # Live ML Model 3 Inference: Candidate Behavioral Anomaly Detector
     if ml_models.get('anomaly_detector'):
         try:
