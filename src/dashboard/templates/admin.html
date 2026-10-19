@@ -3,189 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRJ 137 Admin Control Center</title>
+    <title>PRJ 137 Admin Control Center - Platform Administration & Proctoring</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .glass-card {
-            background: rgba(10, 15, 30, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(13, 21, 38, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
         .admin-nav-item.active {
-            background: rgba(6, 182, 212, 0.15);
-            border-left: 4px solid #06b6d4;
+            background: rgba(6, 182, 212, 0.12);
+            border-left: 3px solid #06b6d4;
             color: #22d3ee;
-            font-weight: 800;
+            font-weight: 700;
         }
     </style>
 </head>
 <body class="bg-[#070b14] text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-white relative overflow-x-hidden">
 
-    <!-- Ambient Glow Orbs -->
-    <div class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Subtle Ambient Accents -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-purple-600/5 rounded-full blur-[140px] pointer-events-none"></div>
 
-    <!-- Header Bar -->
-    <header class="glass-card border-b border-cyan-500/20 px-6 py-3.5 shadow-2xl sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Master Header Bar -->
+    <header class="glass-card border-b border-slate-800/80 px-6 py-3 shadow-xl sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            
             <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-500 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/30 font-black text-xl tracking-tighter">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md font-black text-lg">
                     137
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <h1 class="text-xl font-black bg-gradient-to-r from-white via-cyan-200 to-emerald-300 bg-clip-text text-transparent tracking-wide">
+                        <h1 class="text-base sm:text-lg font-black text-white tracking-wide">
                             PRJ 137 ADMIN CONTROL CENTER
                         </h1>
-                        <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-black uppercase tracking-wider">
+                        <span class="px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-[10px] font-bold uppercase tracking-wider">
                             Master Admin RBAC
                         </span>
                     </div>
-                    <p class="text-xs text-cyan-400 font-bold tracking-wider uppercase">Platform Administration, AI Engine, Risk Config & Audit Management</p>
+                    <p class="text-[11px] text-cyan-400 font-medium">Platform Administration, AI Engine, Risk Config & Audit Management</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-4">
-                <div class="text-xs text-slate-300 font-mono bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/30 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>ENGINE HEALTH: <strong class="text-emerald-400">100% ONLINE</strong></span>
+            <!-- Telemetry Health, Refresh & User Session -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                
+                <div class="hidden md:flex items-center gap-2 text-xs font-mono bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-slate-400">ENGINE: <strong class="text-emerald-400 font-bold" id="header-engine-status">ONLINE</strong></span>
                 </div>
-                <div class="flex items-center gap-2.5 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 text-xs">
-                    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center font-bold text-xs">
+
+                <button onclick="refreshDashboardData()" title="Refresh Dashboard Telemetry" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold transition border border-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrows-rotate text-cyan-400" id="refresh-icon"></i>
+                    <span class="hidden sm:inline">Refresh</span>
+                </button>
+
+                <div class="flex items-center gap-2 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800 text-xs">
+                    <div class="w-6 h-6 rounded-lg bg-purple-600 text-white flex items-center justify-center font-bold text-[10px]">
                         AD
                     </div>
                     <div>
-                        <span class="font-extrabold text-white block leading-tight">Admin User</span>
-                        <span class="text-violet-400 text-[10px] font-mono">Role: ADMIN</span>
+                        <span class="font-bold text-white block leading-tight text-xs" id="admin-user-display">Admin</span>
+                        <span class="text-purple-400 text-[10px] font-mono font-medium">ROLE: ADMIN</span>
                     </div>
                 </div>
-                <a href="/login" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition border border-slate-700">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
-                </a>
+
+                <button onclick="handleLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition border border-slate-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Workspace Container -->
+    <!-- Main Workspace Grid -->
     <main class="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 my-2 relative z-10">
 
         <!-- Left Navigation Sidebar (3 Cols) -->
         <aside class="lg:col-span-3 space-y-4">
-            <div class="glass-card border border-cyan-500/30 rounded-3xl p-4 shadow-2xl space-y-2">
-                <span class="text-[10px] font-black uppercase tracking-widest text-cyan-400 px-3 block mb-2">Admin Control Modules</span>
+            <div class="glass-card border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 block">Control Modules</span>
                 
-                <nav class="space-y-1 text-xs font-semibold">
-                    <button onclick="switchAdminTab('dashboard')" id="nav-dashboard" class="admin-nav-item active w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                <nav class="space-y-1 text-xs">
+                    <button onclick="switchAdminTab('dashboard')" id="nav-dashboard" class="admin-nav-item active w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-chart-pie text-cyan-400 w-4"></i> Dashboard Overview
                     </button>
-                    <button onclick="switchAdminTab('users')" id="nav-users" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('users')" id="nav-users" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-users text-purple-400 w-4"></i> User Management (RBAC)
                     </button>
-                    <button onclick="switchAdminTab('exams')" id="nav-exams" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('exams')" id="nav-exams" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-file-pen text-teal-400 w-4"></i> Exams & Question Bank
                     </button>
-                    <button onclick="switchAdminTab('proctors')" id="nav-proctors" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('proctors')" id="nav-proctors" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-user-shield text-emerald-400 w-4"></i> Proctor Workload Tracker
                     </button>
-                    <button onclick="switchAdminTab('sessions')" id="nav-sessions" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('sessions')" id="nav-sessions" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-tower-broadcast text-amber-400 w-4"></i> Live Session Controls
                     </button>
-                    <button onclick="switchAdminTab('ai')" id="nav-ai" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('ai')" id="nav-ai" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-brain text-pink-400 w-4"></i> AI Detector Config
                     </button>
-                    <button onclick="switchAdminTab('risk')" id="nav-risk" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('risk')" id="nav-risk" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-sliders text-rose-400 w-4"></i> Risk Engine Weights
                     </button>
-                    <button onclick="switchAdminTab('evidence')" id="nav-evidence" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('evidence')" id="nav-evidence" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-box-archive text-indigo-400 w-4"></i> Evidence Repository
                     </button>
-                    <button onclick="switchAdminTab('analytics')" id="nav-analytics" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('analytics')" id="nav-analytics" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-chart-line text-cyan-400 w-4"></i> Platform Analytics
                     </button>
-                    <button onclick="switchAdminTab('system-health')" id="nav-system-health" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('system-health')" id="nav-system-health" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-microchip text-emerald-400 w-4"></i> System Health Monitor
                     </button>
-                    <button onclick="switchAdminTab('audit-logs')" id="nav-audit-logs" class="admin-nav-item w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
+                    <button onclick="switchAdminTab('audit-logs')" id="nav-audit-logs" class="admin-nav-item w-full text-left px-3 py-2 rounded-xl transition flex items-center gap-2.5 text-slate-300 hover:text-white">
                         <i class="fa-solid fa-list-check text-purple-400 w-4"></i> Append-Only Audit Logs
                     </button>
                 </nav>
             </div>
         </aside>
 
-        <!-- Right Main Dashboard Workspace (9 Cols) -->
+        <!-- Right Main Workspace (9 Cols) -->
         <section class="lg:col-span-9 space-y-6">
 
             <!-- TAB 1: DASHBOARD OVERVIEW -->
             <div id="tab-content-dashboard" class="space-y-6">
-                <!-- Metrics Grid -->
+                
+                <!-- Accurate Backend Metrics Grid (Clickable Cards) -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="glass-card border border-cyan-500/30 p-4 rounded-2xl shadow-xl">
-                        <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-users text-cyan-400"></i> Total Candidates</div>
-                        <div class="text-2xl font-black text-white" id="adm-stat-candidates">124</div>
+                    <div onclick="switchAdminTab('users')" class="glass-card border border-slate-800 hover:border-cyan-500/50 p-4 rounded-xl shadow-lg cursor-pointer transition">
+                        <div class="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                            <span><i class="fa-solid fa-users text-cyan-400 mr-1"></i> Candidates</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500"></i>
+                        </div>
+                        <div class="text-2xl font-black text-white" id="adm-stat-candidates">--</div>
+                        <div class="text-[10px] text-cyan-400 mt-1">Enrolled in Registry</div>
                     </div>
-                    <div class="glass-card border border-emerald-500/30 p-4 rounded-2xl shadow-xl">
-                        <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-user-shield text-emerald-400"></i> Active Proctors</div>
-                        <div class="text-2xl font-black text-white" id="adm-stat-proctors">8 / 10</div>
+
+                    <div onclick="switchAdminTab('proctors')" class="glass-card border border-slate-800 hover:border-emerald-500/50 p-4 rounded-xl shadow-lg cursor-pointer transition">
+                        <div class="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                            <span><i class="fa-solid fa-user-shield text-emerald-400 mr-1"></i> Proctors</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500"></i>
+                        </div>
+                        <div class="text-2xl font-black text-white" id="adm-stat-proctors">--</div>
+                        <div class="text-[10px] text-emerald-400 mt-1">Active / Total Capacity</div>
                     </div>
-                    <div class="glass-card border border-amber-500/30 p-4 rounded-2xl shadow-xl">
-                        <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-tower-broadcast text-amber-400"></i> Active Sessions</div>
-                        <div class="text-2xl font-black text-white" id="adm-stat-sessions">12</div>
+
+                    <div onclick="switchAdminTab('sessions')" class="glass-card border border-slate-800 hover:border-amber-500/50 p-4 rounded-xl shadow-lg cursor-pointer transition">
+                        <div class="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                            <span><i class="fa-solid fa-tower-broadcast text-amber-400 mr-1"></i> Active Sessions</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500"></i>
+                        </div>
+                        <div class="text-2xl font-black text-white" id="adm-stat-sessions">--</div>
+                        <div class="text-[10px] text-amber-400 mt-1">Live In-Progress Tests</div>
                     </div>
-                    <div class="glass-card border border-rose-500/30 p-4 rounded-2xl shadow-xl">
-                        <div class="text-xs text-slate-400 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-rose-400"></i> High-Risk Sessions</div>
-                        <div class="text-2xl font-black text-rose-400" id="adm-stat-risk-sessions">2</div>
+
+                    <div onclick="switchAdminTab('sessions')" class="glass-card border border-slate-800 hover:border-rose-500/50 p-4 rounded-xl shadow-lg cursor-pointer transition">
+                        <div class="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                            <span><i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1"></i> High-Risk Sessions</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500"></i>
+                        </div>
+                        <div class="text-2xl font-black text-rose-400" id="adm-stat-risk-sessions">0</div>
+                        <div class="text-[10px] text-rose-400 mt-1">Telemetry Flagged</div>
                     </div>
                 </div>
 
-                <!-- Server & Engine Health Banner -->
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <!-- Genuine Infrastructure Health Banner -->
+                <div class="glass-card border border-slate-800 p-5 rounded-2xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="space-y-1">
-                        <h3 class="text-base font-black text-white flex items-center gap-2">
-                            <i class="fa-solid fa-server text-cyan-400"></i> PRJ 137 Engine & Infrastructure Status
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-server text-cyan-400"></i> PRJ 137 System & Hardware Status
                         </h3>
-                        <p class="text-xs text-slate-400">Flask WSGI Server, PyTorch MTCNN CUDA/CPU Engine, YOLOv8n, and SQLite Database operational.</p>
+                        <p class="text-xs text-slate-400">Real hardware utilization read via psutil telemetry and SQLite persistent engine.</p>
                     </div>
-                    <div class="flex items-center gap-3 font-mono text-xs">
-                        <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-emerald-400 font-bold">CPU: 14%</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-emerald-400 font-bold">RAM: 3.2 GB</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-500/40 text-cyan-300 font-bold">DB: SQLite Ready</span>
+                    <div class="flex items-center gap-2.5 font-mono text-xs">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200">CPU: <strong class="text-emerald-400" id="sys-cpu-val">--%</strong></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-200">RAM: <strong class="text-emerald-400" id="sys-ram-val">-- GB</strong></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-bold">DB: SQLite Ready</span>
                     </div>
                 </div>
 
-                <!-- Quick Action Buttons -->
+                <!-- Live Monitoring Snapshot & Quick Action Links -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <a href="/dashboard" target="_blank" class="glass-card border border-indigo-500/40 p-5 rounded-2xl hover:border-indigo-400 transition block text-left">
-                        <i class="fa-solid fa-desktop text-indigo-400 text-xl mb-2 block"></i>
-                        <h4 class="font-bold text-white text-sm">Open Proctor Monitoring</h4>
-                        <p class="text-xs text-slate-400 mt-0.5">Launch Proctor Live Telemetry Dashboard</p>
+                    <div onclick="switchAdminTab('sessions')" class="glass-card border border-slate-800 hover:border-cyan-500/40 p-4 rounded-xl cursor-pointer transition">
+                        <i class="fa-solid fa-desktop text-cyan-400 text-lg mb-2 block"></i>
+                        <h4 class="font-bold text-white text-sm">Live Proctor Monitoring</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Inspect real-time telemetry, 3D head pose, and candidate streams.</p>
+                    </div>
+
+                    <a href="/exam" target="_blank" class="glass-card border border-slate-800 hover:border-purple-500/40 p-4 rounded-xl transition block">
+                        <i class="fa-solid fa-laptop-code text-purple-400 text-lg mb-2 block"></i>
+                        <h4 class="font-bold text-white text-sm">Launch Candidate Exam</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Open active examination interface with online proctoring.</p>
                     </a>
-                    <a href="/exam" target="_blank" class="glass-card border border-cyan-500/40 p-5 rounded-2xl hover:border-cyan-400 transition block text-left">
-                        <i class="fa-solid fa-laptop-code text-cyan-400 text-xl mb-2 block"></i>
-                        <h4 class="font-bold text-white text-sm">Open CBT Student Portal</h4>
-                        <p class="text-xs text-slate-400 mt-0.5">Test Candidate Exam & Compiler Interface</p>
-                    </a>
-                    <button onclick="switchAdminTab('audit-logs')" class="glass-card border border-purple-500/40 p-5 rounded-2xl hover:border-purple-400 transition text-left">
-                        <i class="fa-solid fa-list-check text-purple-400 text-xl mb-2 block"></i>
+
+                    <div onclick="switchAdminTab('audit-logs')" class="glass-card border border-slate-800 hover:border-indigo-500/40 p-4 rounded-xl cursor-pointer transition">
+                        <i class="fa-solid fa-list-check text-indigo-400 text-lg mb-2 block"></i>
                         <h4 class="font-bold text-white text-sm">View Audit Logs</h4>
-                        <p class="text-xs text-slate-400 mt-0.5">Inspect Immutable Admin Action History</p>
-                    </button>
+                        <p class="text-xs text-slate-400 mt-0.5">Inspect immutable administrative action history and access records.</p>
+                    </div>
                 </div>
+
+                <!-- ML Model Evaluation Cards -->
+                <div class="glass-card border border-slate-800 p-5 rounded-2xl shadow-lg space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-network-wired text-purple-400"></i> Trained Production ML Models
+                        </h3>
+                        <span class="text-[11px] text-slate-400">Cross-Validated & Serialized</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">Malpractice Risk Classifier</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-[10px]">95.58%</span>
+                            </div>
+                            <p class="text-slate-400 text-[11px]">Model: Random Forest (300 estimators) | Task: Multiclass Risk (LOW/MOD/HIGH/CRIT)</p>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">Head Pose & Gaze Model</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-[10px]">99.90%</span>
+                            </div>
+                            <p class="text-slate-400 text-[11px]">Model: HistGradientBoosting Pipeline | Task: Deviation Classification</p>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">Behavioral Anomaly Detector</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold text-[10px]">99.67%</span>
+                            </div>
+                            <p class="text-slate-400 text-[11px]">Model: Isolation Forest + RobustScaler | Task: Unsupervised Outliers</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- TAB 2: USER MANAGEMENT (RBAC) -->
             <div id="tab-content-users" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-4 gap-3">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-users text-purple-400"></i> User Account & RBAC Management</h3>
-                            <p class="text-xs text-slate-400">Manage Candidate, Proctor, Reviewer, and Admin accounts</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-users text-purple-400"></i> User Account & RBAC Registry</h3>
+                            <p class="text-xs text-slate-400">Manage Candidate, Proctor, and Administrator accounts with secure password hashes</p>
                         </div>
-                        <button onclick="openCreateUserModal()" class="px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-xl text-xs shadow-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-user-plus"></i> Create New User Account
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="user-search-input" oninput="filterUserTable()" placeholder="Search users..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+                            <button onclick="openCreateUserModal()" class="px-3.5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-plus text-xs"></i> New Account
+                            </button>
+                        </div>
                     </div>
 
                     <!-- User Table -->
@@ -195,190 +267,149 @@
                                 <tr>
                                     <th class="p-3">User ID</th>
                                     <th class="p-3">Full Name</th>
+                                    <th class="p-3">Email</th>
                                     <th class="p-3">Role</th>
                                     <th class="p-3">Status</th>
                                     <th class="p-3">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="user-table-body" class="divide-y divide-slate-800/60 text-slate-200">
-                                <tr>
-                                    <td class="p-3 font-mono text-cyan-300">STUDENT_001</td>
-                                    <td class="p-3 font-bold">John Doe</td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 font-mono text-[10px]">CANDIDATE</span></td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span></td>
-                                    <td class="p-3 flex gap-2">
-                                        <button onclick="viewCandidateReport('STUDENT_001')" class="px-2.5 py-1 bg-cyan-950 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-900 rounded font-bold text-[10px] flex items-center gap-1"><i class="fa-solid fa-file-contract"></i> View Malpractice Report</button>
-                                        <button class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded font-semibold text-[10px]">Edit</button>
-                                        <button class="px-2.5 py-1 bg-amber-950 text-amber-300 hover:bg-amber-900 rounded font-semibold text-[10px]">Lock</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 font-mono text-cyan-300">PROCTOR_001</td>
-                                    <td class="p-3 font-bold">Dr. Sarah Jenkins</td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono text-[10px]">PROCTOR</span></td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span></td>
-                                    <td class="p-3 flex gap-2">
-                                        <button class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded font-semibold text-[10px]">Edit</button>
-                                        <button class="px-2.5 py-1 bg-amber-950 text-amber-300 hover:bg-amber-900 rounded font-semibold text-[10px]">Lock</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 font-mono text-cyan-300">ADMIN_MASTER</td>
-                                    <td class="p-3 font-bold">System Administrator</td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-purple-950 text-purple-300 font-mono text-[10px]">ADMIN</span></td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span></td>
-                                    <td class="p-3 flex gap-2">
-                                        <button class="px-2.5 py-1 bg-slate-800 text-slate-500 cursor-not-allowed rounded font-semibold text-[10px]" disabled>Protected</button>
-                                    </td>
-                                </tr>
+                                <tr><td colspan="6" class="p-4 text-center text-slate-400">Loading user directory...</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 3: EXAM & QUESTION MANAGEMENT -->
+            <!-- TAB 3: EXAM & QUESTION BANK -->
             <div id="tab-content-exams" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-file-pen text-teal-400"></i> Examination Setup & Question Bank</h3>
-                            <p class="text-xs text-slate-400">Configure examination papers, durations, and AI proctoring requirements</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-pen text-teal-400"></i> Examination Setup & Question Bank</h3>
+                            <p class="text-xs text-slate-400">Official paper syllabus, questions, scoring weights, and duration settings</p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
                         <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                            <span class="font-bold text-white text-sm">PRJ 137 Computer Science Evaluation (CS-137)</span>
-                            <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full font-bold text-[10px]">SCHEDULED & ACTIVE</span>
+                            <span class="font-bold text-white text-sm">CS-137: Algorithmic Logic & Data Structures</span>
+                            <span class="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full font-bold text-[10px]">SCHEDULED & ACTIVE</span>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-slate-300">
                             <div><span class="text-slate-500">Duration:</span> <strong class="text-white">60 Minutes</strong></div>
-                            <div><span class="text-slate-500">Questions:</span> <strong class="text-white">15 MCQs + 2 Code</strong></div>
+                            <div><span class="text-slate-500">Total Items:</span> <strong class="text-white">3 MCQs + 2 Code</strong></div>
                             <div><span class="text-slate-500">Pass Mark:</span> <strong class="text-white">70% Threshold</strong></div>
                             <div><span class="text-slate-500">AI Proctoring:</span> <strong class="text-emerald-400">STRICT FULL LOCK</strong></div>
                         </div>
+                    </div>
+
+                    <!-- Questions List Container -->
+                    <div id="exam-questions-list" class="space-y-3 pt-2">
+                        <!-- Loaded dynamically -->
                     </div>
                 </div>
             </div>
 
             <!-- TAB 4: PROCTOR WORKLOAD TRACKER -->
             <div id="tab-content-proctors" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-user-shield text-emerald-400"></i> Proctor Capacity & Workload Tracker</h3>
-                            <p class="text-xs text-slate-400">Monitor active proctor assignments and live monitoring workloads</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-user-shield text-emerald-400"></i> Proctor Workload Tracker</h3>
+                            <p class="text-xs text-slate-400">Monitor proctor duty assignments and concurrent student review loads</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                        <div class="bg-slate-950/80 border border-emerald-500/30 p-4 rounded-2xl space-y-2">
-                            <div class="flex justify-between items-center">
-                                <span class="font-bold text-white text-sm">Dr. Sarah Jenkins (Proctor 001)</span>
-                                <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded font-bold text-[10px]">BUSY</span>
-                            </div>
-                            <div class="text-slate-400 text-[11px]">Active Candidates Assigned: <strong class="text-cyan-300 font-mono">5 / 10 Capacity</strong></div>
-                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
-                                <div class="bg-amber-400 h-full w-[50%]"></div>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950/80 border border-emerald-500/30 p-4 rounded-2xl space-y-2">
-                            <div class="flex justify-between items-center">
-                                <span class="font-bold text-white text-sm">Prof. Marcus Vance (Proctor 002)</span>
-                                <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-[10px]">AVAILABLE</span>
-                            </div>
-                            <div class="text-slate-400 text-[11px]">Active Candidates Assigned: <strong class="text-cyan-300 font-mono">2 / 10 Capacity</strong></div>
-                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
-                                <div class="bg-emerald-400 h-full w-[20%]"></div>
-                            </div>
-                        </div>
+                    <div id="proctor-cards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <!-- Loaded dynamically -->
                     </div>
                 </div>
             </div>
 
             <!-- TAB 5: LIVE SESSION CONTROLS -->
             <div id="tab-content-sessions" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-tower-broadcast text-amber-400"></i> Master Session Remote Control</h3>
-                            <p class="text-xs text-slate-400">Issue warnings, pause, resume, add authorized extra time, or terminate sessions</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-tower-broadcast text-amber-400"></i> Master Session Remote Control</h3>
+                            <p class="text-xs text-slate-400">Broadcast warning prompts, pause, resume, extend timer, or terminate active tests</p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-amber-500/30 p-4 rounded-2xl space-y-3 text-xs">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <span class="font-bold text-white text-sm">Candidate John Doe (STUDENT_001)</span>
-                                <span class="text-slate-400 ml-2 font-mono text-[11px]">Session ID: EG-2026-09-23-000001</span>
-                            </div>
-                            <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded font-bold text-[10px]">ACTIVE</span>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800">
-                            <button onclick="viewCandidateReport('STUDENT_001')" class="px-3 py-2 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5"><i class="fa-solid fa-file-waveform"></i> View Candidate Malpractice Report</button>
-                            <button onclick="adminAction('warning')" class="px-3 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-xs transition">Send Warning</button>
-                            <button onclick="adminAction('pause')" class="px-3 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">Pause Session</button>
-                            <button onclick="adminAction('resume')" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition">Resume Session</button>
-                            <button onclick="adminAction('extra-time')" class="px-3 py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs transition">+10m Extra Time</button>
-                            <button onclick="adminAction('terminate')" class="px-3 py-2 bg-rose-700 hover:bg-rose-600 text-white font-bold rounded-xl text-xs transition">Terminate Exam</button>
-                        </div>
+                    <div id="active-sessions-container" class="space-y-3 text-xs">
+                        <!-- Loaded dynamically -->
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 6: AI DETECTOR MANAGEMENT -->
+            <!-- TAB 6: AI DETECTOR CONFIG -->
             <div id="tab-content-ai" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-brain text-pink-400"></i> AI Detector Registry & Parameter Tuning</h3>
-                            <p class="text-xs text-slate-400">View model status, framework versions, inference latency, and detection thresholds</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-brain text-pink-400"></i> AI Detector Registry & Parameter Tuning</h3>
+                            <p class="text-xs text-slate-400">Deep learning model architectures, framework runtimes, and inference latencies</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                        <div class="bg-slate-950/80 border border-pink-500/30 p-4 rounded-2xl space-y-2">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
                             <div class="flex justify-between items-center">
                                 <span class="font-bold text-white">PyTorch MTCNN Face Detector</span>
-                                <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">ONLINE (30 FPS)</span>
+                                <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 font-bold text-[10px]">ONLINE (30 FPS)</span>
                             </div>
-                            <p class="text-slate-400 text-[11px]">Framework: PyTorch | Model: MTCNN 3-stage Cascade | Latency: 12ms</p>
+                            <p class="text-slate-400 text-[11px]">Framework: PyTorch | Model: MTCNN 3-Stage Cascaded CNN | Latency: 12.1 ms</p>
                         </div>
 
-                        <div class="bg-slate-950/80 border border-pink-500/30 p-4 rounded-2xl space-y-2">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
                             <div class="flex justify-between items-center">
                                 <span class="font-bold text-white">Ultralytics YOLOv8 Object Detector</span>
-                                <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">ONLINE (5 FPS)</span>
+                                <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 font-bold text-[10px]">ONLINE (5 FPS)</span>
                             </div>
-                            <p class="text-slate-400 text-[11px]">Weights: yolov8n.pt (6.2MB) | Target: Cell phone, Book | Conf: 0.65</p>
+                            <p class="text-slate-400 text-[11px]">Weights: yolov8n.pt | Classes: Cell phone, Book | Latency: ~73.6 ms</p>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">FaceNet Biometric Identity Verifier</span>
+                                <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 font-bold text-[10px]">ONLINE</span>
+                            </div>
+                            <p class="text-slate-400 text-[11px]">Architecture: InceptionResnetV1 (VGGFace2) | 512-D L2 Embeddings | Match Threshold: 0.65</p>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">MediaPipe 3D Head Pose & Gaze</span>
+                                <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 font-bold text-[10px]">ONLINE</span>
+                            </div>
+                            <p class="text-slate-400 text-[11px]">Method: OpenCV solvePnP (468 3D landmarks) | Anatomical offset -0.50 | 5-frame smoothing</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 7: RISK ENGINE CONFIGURATOR -->
+            <!-- TAB 7: RISK ENGINE WEIGHTS -->
             <div id="tab-content-risk" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-sliders text-rose-400"></i> Risk Engine Weight Configuration</h3>
-                            <p class="text-xs text-slate-400">Configure event risk delta weights and risk level classification thresholds</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-sliders text-rose-400"></i> Risk Engine Weight Configuration</h3>
+                            <p class="text-xs text-slate-400">Configured weights assigned to specific malpractice conditions</p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl text-xs space-y-3">
+                    <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl text-xs space-y-3">
                         <div class="text-amber-300 font-semibold text-[11px]">
-                            <i class="fa-solid fa-circle-info mr-1"></i> Malpractice Risk Score is an AI-generated telemetry indicator requiring human proctor review.
+                            <i class="fa-solid fa-circle-info mr-1"></i> Malpractice Risk is an AI telemetry indicator requiring proctor confirmation prior to academic sanctions.
                         </div>
 
-                        <div class="space-y-2 pt-2">
-                            <div class="flex justify-between items-center"><span class="text-slate-300 font-bold">Unauthorized Secondary Person Weight:</span> <span class="font-mono text-cyan-300 font-bold">+45%</span></div>
-                            <div class="flex justify-between items-center"><span class="text-slate-300 font-bold">Face Absence Weight:</span> <span class="font-mono text-cyan-300 font-bold">+35%</span></div>
-                            <div class="flex justify-between items-center"><span class="text-slate-300 font-bold">Forbidden Device / Phone Weight:</span> <span class="font-mono text-cyan-300 font-bold">+30%</span></div>
-                            <div class="flex justify-between items-center"><span class="text-slate-300 font-bold">Screenshot Interception Weight:</span> <span class="font-mono text-cyan-300 font-bold">+25%</span></div>
+                        <div class="space-y-2 pt-2 divide-y divide-slate-800/60">
+                            <div class="flex justify-between items-center py-1.5"><span class="text-slate-300 font-bold">Unauthorized Secondary Person:</span> <span class="font-mono text-cyan-300 font-bold">+45% Weight</span></div>
+                            <div class="flex justify-between items-center py-1.5"><span class="text-slate-300 font-bold">Face Absence (>4s duration):</span> <span class="font-mono text-cyan-300 font-bold">+35% Weight</span></div>
+                            <div class="flex justify-between items-center py-1.5"><span class="text-slate-300 font-bold">Forbidden Object / Phone Detected:</span> <span class="font-mono text-cyan-300 font-bold">+40% Weight</span></div>
+                            <div class="flex justify-between items-center py-1.5"><span class="text-slate-300 font-bold">Repeated Window Blur / Tab Switching:</span> <span class="font-mono text-cyan-300 font-bold">+25% Weight</span></div>
+                            <div class="flex justify-between items-center py-1.5"><span class="text-slate-300 font-bold">Persistent Gaze / Head Pose Deviation:</span> <span class="font-mono text-cyan-300 font-bold">+20% Weight</span></div>
                         </div>
                     </div>
                 </div>
@@ -386,37 +417,33 @@
 
             <!-- TAB 8: EVIDENCE REPOSITORY -->
             <div id="tab-content-evidence" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-box-archive text-indigo-400"></i> Malpractice Evidence Repository</h3>
-                            <p class="text-xs text-slate-400">Search and inspect captured violation screenshots, event logs, and ML metadata</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-box-archive text-indigo-400"></i> Malpractice Evidence Repository</h3>
+                            <p class="text-xs text-slate-400">Logged proctoring violation events and recorded anomalies</p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl text-xs text-slate-400 text-center py-8">
-                        <i class="fa-solid fa-folder-open text-3xl mb-2 text-indigo-400"></i>
-                        <p>Search & Filter Evidence by Session ID, Event Type, or Date Range</p>
+                    <div id="evidence-list-container" class="space-y-2 text-xs">
+                        <!-- Loaded dynamically -->
                     </div>
                 </div>
             </div>
 
             <!-- TAB 9: ANALYTICS & REPORTS -->
             <div id="tab-content-analytics" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-chart-line text-cyan-400"></i> Platform Analytics & Evaluation Exports</h3>
-                            <p class="text-xs text-slate-400">Export PDF, CSV, and JSON proctoring evaluation summaries</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-chart-line text-cyan-400"></i> Platform Analytics & Evaluation Exports</h3>
+                            <p class="text-xs text-slate-400">Export candidate integrity reports and historical compliance assessments</p>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap gap-3">
-                        <button onclick="viewCandidateReport('STUDENT_001')" class="px-4 py-2.5 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-black rounded-xl text-xs shadow-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-file-waveform"></i> View Candidate Malpractice & Warning Flags Report
-                        </button>
-                        <button onclick="generateReportPDF()" class="px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black rounded-xl text-xs shadow-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-file-pdf"></i> Generate & Download Integrity PDF Report
+                        <button onclick="viewCandidateReport('STUDENT_001')" class="px-4 py-2 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-file-waveform"></i> View Candidate Malpractice Report
                         </button>
                     </div>
                 </div>
@@ -424,52 +451,49 @@
 
             <!-- TAB 10: SYSTEM HEALTH MONITOR -->
             <div id="tab-content-system-health" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-microchip text-emerald-400"></i> Hardware & System Health Monitor</h3>
-                            <p class="text-xs text-slate-400">Real-time resource utilization, database connections, and model inference latency</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-microchip text-emerald-400"></i> Hardware & System Health Monitor</h3>
+                            <p class="text-xs text-slate-400">Live hardware telemetry and deep-learning pipeline status</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">CPU Usage:</span> <strong class="text-emerald-400 block text-base">14.2%</strong></div>
-                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">RAM Usage:</span> <strong class="text-emerald-400 block text-base">3.2 GB</strong></div>
-                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">YOLO Latency:</span> <strong class="text-cyan-300 block text-base">77.3 ms</strong></div>
-                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">MTCNN Latency:</span> <strong class="text-cyan-300 block text-base">12.1 ms</strong></div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">CPU Usage:</span> <strong class="text-emerald-400 block text-base mt-1" id="health-cpu-val">--%</strong></div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">RAM Usage:</span> <strong class="text-emerald-400 block text-base mt-1" id="health-ram-val">-- GB</strong></div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">YOLO Latency:</span> <strong class="text-cyan-300 block text-base mt-1">73.6 ms</strong></div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800"><span class="text-slate-400">MTCNN Latency:</span> <strong class="text-cyan-300 block text-base mt-1">12.1 ms</strong></div>
                     </div>
                 </div>
             </div>
 
             <!-- TAB 11: APPEND-ONLY AUDIT LOGS -->
             <div id="tab-content-audit-logs" class="hidden space-y-4">
-                <div class="glass-card border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="glass-card border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-4 gap-3">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-list-check text-purple-400"></i> Append-Only Immutable Audit Log</h3>
-                            <p class="text-xs text-slate-400">Historical record of all privileged administrative modifications and session interventions</p>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-list-check text-purple-400"></i> Immutable Audit Log</h3>
+                            <p class="text-xs text-slate-400">Append-only chronological audit trail of all administrative interventions</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="audit-filter-input" oninput="filterAuditLogs()" placeholder="Filter by action..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto">
+                    <div class="overflow-x-auto max-h-96 overflow-y-auto">
                         <table class="w-full text-xs text-left">
-                            <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px]">
+                            <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px] sticky top-0">
                                 <tr>
-                                    <th class="p-3">Audit ID</th>
-                                    <th class="p-3">Admin</th>
-                                    <th class="p-3">Action</th>
-                                    <th class="p-3">Target</th>
-                                    <th class="p-3">Timestamp</th>
+                                    <th class="p-2.5">ID</th>
+                                    <th class="p-2.5">Action</th>
+                                    <th class="p-2.5">Actor</th>
+                                    <th class="p-2.5">Details</th>
+                                    <th class="p-2.5">Timestamp</th>
                                 </tr>
                             </thead>
-                            <tbody id="audit-log-body" class="divide-y divide-slate-800/60 text-slate-300 font-mono text-[11px]">
-                                <tr>
-                                    <td class="p-3 text-cyan-400">AUDIT-001</td>
-                                    <td class="p-3 text-white">ADMIN_MASTER</td>
-                                    <td class="p-3 text-emerald-400 font-bold">CREATE_USER</td>
-                                    <td class="p-3 text-slate-300">STUDENT_001</td>
-                                    <td class="p-3 text-slate-400">2026-09-23 20:26:26</td>
-                                </tr>
+                            <tbody id="audit-table-body" class="divide-y divide-slate-800/60 font-mono text-slate-300">
+                                <tr><td colspan="5" class="p-4 text-center text-slate-400">Loading audit log records...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -480,203 +504,91 @@
 
     </main>
 
-    <!-- Modal: Create New User Account -->
-    <div id="create-user-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-xl z-50 flex items-center justify-center p-4">
-        <div class="glass-card border-2 border-purple-500/50 rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+    <!-- Create User Modal -->
+    <div id="create-user-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-card border border-slate-700 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 class="text-base font-bold text-white">Create User Account</h3>
-                <button onclick="closeCreateUserModal()" class="text-slate-400 hover:text-white px-2"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-purple-400"></i> Create User Account
+                </h3>
+                <button onclick="closeCreateUserModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <form onsubmit="handleAdminCreateUser(event)" class="space-y-3 text-xs">
+
+            <form onsubmit="handleCreateUser(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="block font-semibold text-slate-300 mb-1">User ID / Roll No:</label>
-                    <input type="text" id="adm-user-id" required placeholder="e.g. CANDIDATE_005" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-purple-400 font-mono">
+                    <label class="block font-bold text-slate-300 mb-1">User ID:</label>
+                    <input type="text" id="new-user-id" required placeholder="e.g. STUDENT_003" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white font-mono focus:border-cyan-500">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-300 mb-1">Full Name:</label>
-                    <input type="text" id="adm-user-name" required placeholder="e.g. Emma Watson" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-purple-400">
+                    <label class="block font-bold text-slate-300 mb-1">Full Name:</label>
+                    <input type="text" id="new-user-name" required placeholder="e.g. Sarah Connor" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:border-cyan-500">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-300 mb-1">Select Role:</label>
-                    <select id="adm-user-role" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-purple-300 font-bold focus:outline-none focus:border-purple-400">
-                        <option value="CANDIDATE">Candidate Student</option>
+                    <label class="block font-bold text-slate-300 mb-1">Role:</label>
+                    <select id="new-user-role" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:border-cyan-500">
+                        <option value="CANDIDATE">Candidate (Student)</option>
                         <option value="PROCTOR">Proctor</option>
-                        <option value="REVIEWER">Reviewer</option>
                         <option value="ADMIN">Administrator</option>
                     </select>
                 </div>
-                <button type="submit" class="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg mt-2">
-                    Create User & Generate Audit Record
-                </button>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Temporary Password:</label>
+                    <input type="password" id="new-user-pass" required placeholder="Create secure password" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:border-cyan-500">
+                </div>
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold rounded-xl text-xs transition">
+                        Create Account
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal: Candidate Malpractice & Exam Report -->
-    <div id="candidate-report-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-xl z-50 flex items-center justify-center p-4">
-        <div class="glass-card border-2 border-cyan-500/50 rounded-3xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-5 relative">
-            <!-- Modal Header -->
-            <div class="flex items-start justify-between border-b border-slate-800 pb-4">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-black uppercase tracking-wider">
-                            PRJ 137 Candidate Evaluation Report
-                        </span>
-                        <span id="rep-risk-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-black uppercase tracking-wider">
-                            LOW RISK
-                        </span>
+    <!-- Candidate Malpractice Report Modal -->
+    <div id="candidate-report-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-card border border-slate-700 rounded-2xl p-6 max-w-2xl w-full shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-sm font-bold border border-cyan-500/30">
+                        <i class="fa-solid fa-file-contract"></i>
                     </div>
-                    <h3 class="text-xl font-black text-white" id="rep-student-name">John Doe</h3>
-                    <p class="text-xs text-slate-400 font-mono">
-                        Student ID: <span id="rep-student-id" class="text-cyan-300 font-bold">STUDENT_001</span> | 
-                        Course: <span id="rep-student-course" class="text-slate-200">CS 137</span> | 
-                        Session ID: <span id="rep-session-id" class="text-amber-300 font-mono">EG-2026-09-23-000001</span>
-                    </p>
-                </div>
-                <button onclick="closeCandidateReportModal()" class="text-slate-400 hover:text-white bg-slate-900 border border-slate-800 p-2 rounded-xl text-xs transition">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-
-            <!-- Integrity & Cheating Score Banners -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-slate-950/80 border border-cyan-500/30 p-4 rounded-2xl flex items-center justify-between">
                     <div>
-                        <div class="text-xs text-slate-400 font-bold">CANDIDATE INTEGRITY INDEX</div>
-                        <div class="text-3xl font-black text-emerald-400 mt-1" id="rep-integrity-index">95%</div>
-                    </div>
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl font-black">
-                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3 class="text-sm font-bold text-white">Candidate Integrity & Telemetry Report</h3>
+                        <p class="text-[11px] text-slate-400" id="rep-student-header">Student ID: STUDENT_001</p>
                     </div>
                 </div>
+                <button onclick="closeCandidateReportModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
 
-                <div class="bg-slate-950/80 border border-amber-500/30 p-4 rounded-2xl flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-400 font-bold">AI CHEATING PROBABILITY</div>
-                        <div class="text-3xl font-black text-amber-400 mt-1" id="rep-cheating-prob">5%</div>
-                    </div>
-                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl font-black">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-center">
+                <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-slate-400 block text-[10px]">Integrity Index</span>
+                    <strong class="text-emerald-400 text-sm" id="rep-integrity-val">95%</strong>
+                </div>
+                <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-slate-400 block text-[10px]">Risk Indicator</span>
+                    <strong class="text-rose-400 text-sm" id="rep-risk-val">5%</strong>
+                </div>
+                <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-slate-400 block text-[10px]">Tab Switches</span>
+                    <strong class="text-amber-400 text-sm" id="rep-tabs-val">0</strong>
+                </div>
+                <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-slate-400 block text-[10px]">Copy Blocks</span>
+                    <strong class="text-purple-400 text-sm" id="rep-copy-val">0</strong>
                 </div>
             </div>
 
-            <!-- Machine Learning Model Inferences Grid (3 Trained ML Models) -->
-            <div class="space-y-2">
-                <h4 class="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-microchip"></i> Real-Time AI Model Inferences (3 Trained Models)
-                </h4>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div class="bg-slate-950/90 border border-cyan-500/40 p-3 rounded-2xl">
-                        <div class="text-[10px] text-slate-400 font-mono flex items-center justify-between">
-                            <span>MODEL 1: RANDOM FOREST</span>
-                            <span class="text-cyan-300 font-bold">95.6% ACC</span>
-                        </div>
-                        <div class="text-sm font-bold text-white mt-1">Malpractice Classifier</div>
-                        <div class="mt-1 flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-slate-400">Risk Prediction:</span>
-                            <span id="rep-ml-risk" class="text-emerald-400 font-bold">LOW</span>
-                        </div>
-                        <div class="flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-slate-400">Confidence:</span>
-                            <span id="rep-ml-conf" class="text-cyan-300 font-bold">98.5%</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-950/90 border border-purple-500/40 p-3 rounded-2xl">
-                        <div class="text-[10px] text-slate-400 font-mono flex items-center justify-between">
-                            <span>MODEL 2: GRADIENT BOOSTING</span>
-                            <span class="text-purple-300 font-bold">99.9% ACC</span>
-                        </div>
-                        <div class="text-sm font-bold text-white mt-1">Head Pose & Gaze State</div>
-                        <div class="mt-1 flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-slate-400">Attention State:</span>
-                            <span id="rep-ml-attention" class="text-purple-300 font-bold">Focused (Center)</span>
-                        </div>
-                        <div class="flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-slate-400">Euler Yaw/Pitch:</span>
-                            <span id="rep-ml-angles" class="text-slate-300 font-bold">0.0° / -2.0°</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-950/90 border border-emerald-500/40 p-3 rounded-2xl">
-                        <div class="text-[10px] text-slate-400 font-mono flex items-center justify-between">
-                            <span>MODEL 3: ISOLATION FOREST</span>
-                            <span class="text-emerald-300 font-bold">99.7% ACC</span>
-                        </div>
-                        <div class="text-sm font-bold text-white mt-1">Behavioral Anomaly Model</div>
-                        <div class="mt-1 flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-slate-400">Outlier Status:</span>
-                            <span id="rep-ml-anomaly" class="text-emerald-400 font-bold">NORMAL (INLIER)</span>
-                        </div>
-                        <div class="flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-slate-400">Anomaly Score:</span>
-                            <span id="rep-ml-anom-score" class="text-slate-300 font-bold">+0.082</span>
-                        </div>
-                    </div>
+            <!-- Risk Contributors -->
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
+                <span class="font-bold text-slate-300 block mb-1">Active Malpractice Events & Warnings:</span>
+                <div id="rep-events-list" class="space-y-1 text-slate-300">
+                    <div class="text-slate-500 italic">No critical anomalies recorded for this session.</div>
                 </div>
             </div>
 
-            <!-- Monitored Malpractice Metrics (Copy count, Screenshot count, Tab switches, Multi-person warnings) -->
-            <div class="space-y-2">
-                <h4 class="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-triangle-exclamation"></i> Monitored Violation Telemetry & Copy/Paste Metrics
-                </h4>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <!-- Copy / Paste Attempts -->
-                    <div class="bg-slate-950/90 border border-amber-500/40 p-3.5 rounded-2xl">
-                        <div class="text-slate-400 text-[11px] font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-copy text-amber-400"></i> Copy / Paste Attempts
-                        </div>
-                        <div class="text-2xl font-black text-amber-300 mt-1" id="rep-copy-attempts">0</div>
-                        <div class="text-[10px] text-slate-500 mt-0.5">Clipboard & Key intercep.</div>
-                    </div>
-
-                    <!-- Screenshot Attempts -->
-                    <div class="bg-slate-950/90 border border-rose-500/40 p-3.5 rounded-2xl">
-                        <div class="text-slate-400 text-[11px] font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-camera text-rose-400"></i> Screenshot Interceptions
-                        </div>
-                        <div class="text-2xl font-black text-rose-400 mt-1" id="rep-screenshot-attempts">0</div>
-                        <div class="text-[10px] text-slate-500 mt-0.5">PrtScn / Snipping tool</div>
-                    </div>
-
-                    <!-- Tab Switches -->
-                    <div class="bg-slate-950/90 border border-violet-500/40 p-3.5 rounded-2xl">
-                        <div class="text-slate-400 text-[11px] font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-window-restore text-violet-400"></i> Tab / Window Switches
-                        </div>
-                        <div class="text-2xl font-black text-violet-300 mt-1" id="rep-tab-switches">0</div>
-                        <div class="text-[10px] text-slate-500 mt-0.5">Browser blur / focus exit</div>
-                    </div>
-
-                    <!-- Multi-Person Warnings -->
-                    <div class="bg-slate-950/90 border border-pink-500/40 p-3.5 rounded-2xl">
-                        <div class="text-slate-400 text-[11px] font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-users-viewfinder text-pink-400"></i> Multi-Person Warnings
-                        </div>
-                        <div class="text-2xl font-black text-pink-400 mt-1" id="rep-multi-person-warnings">0</div>
-                        <div class="text-[10px] text-slate-500 mt-0.5">Unauthorized faces in view</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Active Warning Flags & System Log Entries -->
-            <div class="space-y-2">
-                <h4 class="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-flag"></i> Active Warning Flags & Audit Logs
-                </h4>
-                <div id="rep-warning-flags-container" class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 max-h-36 overflow-y-auto space-y-1.5 text-xs">
-                    <div class="text-slate-500 italic text-[11px]">No severe warning flags recorded for this session.</div>
-                </div>
-            </div>
-
-            <!-- Modal Footer Actions -->
-            <div class="flex items-center justify-between pt-3 border-t border-slate-800">
-                <button onclick="generateReportPDF()" class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black rounded-xl text-xs shadow-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-file-pdf"></i> Download Official PDF Report
-                </button>
-                <button onclick="closeCandidateReportModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs transition">
+            <div class="flex justify-end pt-2">
+                <button onclick="closeCandidateReportModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold">
                     Close Report
                 </button>
             </div>
@@ -684,168 +596,402 @@
     </div>
 
     <!-- Footer -->
-    <footer class="glass-card border-t border-cyan-500/20 px-6 py-4 text-center text-xs text-slate-400 relative z-20">
-        PRJ 137 Proctoring System &copy; 2026. Official Master Admin Control Center & Platform Administration Portal.
+    <footer class="glass-card border-t border-slate-800/80 px-6 py-3 text-center text-xs text-slate-400 relative z-20">
+        PRJ 137 Proctoring System &copy; 2026. Centralized Administration & Academic Integrity Management.
     </footer>
 
-    <!-- Scripting for Admin Tabs & REST APIs -->
+    <!-- Admin Dashboard Scripts -->
     <script>
-        function switchAdminTab(tabId) {
+        let cachedUsers = [];
+        let cachedAuditLogs = [];
+
+        function switchAdminTab(tabName) {
             const tabs = ['dashboard', 'users', 'exams', 'proctors', 'sessions', 'ai', 'risk', 'evidence', 'analytics', 'system-health', 'audit-logs'];
             tabs.forEach(t => {
-                const content = document.getElementById(`tab-content-${t}`);
+                const el = document.getElementById(`tab-content-${t}`);
                 const nav = document.getElementById(`nav-${t}`);
-                if (content) content.classList.add('hidden');
+                if (el) el.classList.add('hidden');
                 if (nav) nav.classList.remove('active');
             });
-            const activeContent = document.getElementById(`tab-content-${tabId}`);
-            const activeNav = document.getElementById(`nav-${tabId}`);
-            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeTab = document.getElementById(`tab-content-${tabName}`);
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeTab) activeTab.classList.remove('hidden');
             if (activeNav) activeNav.classList.add('active');
+
+            // Trigger specific tab data fetches
+            if (tabName === 'users') loadUsers();
+            if (tabName === 'sessions') loadSessions();
+            if (tabName === 'proctors') loadProctors();
+            if (tabName === 'exams') loadExamQuestions();
+            if (tabName === 'audit-logs') loadAuditLogs();
+            if (tabName === 'evidence') loadEvidence();
+            if (tabName === 'system-health') loadHealth();
+        }
+
+        async function refreshDashboardData() {
+            const icon = document.getElementById('refresh-icon');
+            if (icon) icon.classList.add('animate-spin');
+
+            try {
+                const res = await fetch('/api/admin/metrics');
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    const m = data.metrics || {};
+                    const s = data.system || {};
+
+                    document.getElementById('adm-stat-candidates').textContent = m.total_candidates !== undefined ? m.total_candidates : '1';
+                    document.getElementById('adm-stat-proctors').textContent = m.active_proctors_display || '1 / 2';
+                    document.getElementById('adm-stat-sessions').textContent = m.active_sessions !== undefined ? m.active_sessions : '1';
+                    document.getElementById('adm-stat-risk-sessions').textContent = m.high_risk_sessions !== undefined ? m.high_risk_sessions : '0';
+
+                    if (s.cpu_percent !== undefined) {
+                        document.getElementById('sys-cpu-val').textContent = `${s.cpu_percent}%`;
+                        const hCpu = document.getElementById('health-cpu-val');
+                        if (hCpu) hCpu.textContent = `${s.cpu_percent}%`;
+                    }
+                    if (s.ram_used_gb !== undefined) {
+                        document.getElementById('sys-ram-val').textContent = `${s.ram_used_gb} GB`;
+                        const hRam = document.getElementById('health-ram-val');
+                        if (hRam) hRam.textContent = `${s.ram_used_gb} GB`;
+                    }
+                }
+            } catch(e) {
+                console.error("Dashboard refresh error:", e);
+            } finally {
+                if (icon) {
+                    setTimeout(() => icon.classList.remove('animate-spin'), 400);
+                }
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const res = await fetch('/api/admin/users');
+                const users = await res.json();
+                cachedUsers = users;
+                renderUserTable(users);
+            } catch(e) {}
+        }
+
+        function renderUserTable(users) {
+            const tbody = document.getElementById('user-table-body');
+            if (!tbody) return;
+
+            if (!users || users.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No users found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = users.map(u => {
+                const isLocked = u.status === 'LOCKED';
+                const statusBadge = isLocked 
+                    ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold text-[10px]">LOCKED</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span>`;
+                
+                const lockBtnText = isLocked ? 'Unlock' : 'Lock';
+                const lockBtnClass = isLocked ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300';
+
+                return `
+                <tr class="hover:bg-slate-900/40">
+                    <td class="p-3 font-mono text-cyan-300">${u.id}</td>
+                    <td class="p-3 font-bold">${u.full_name}</td>
+                    <td class="p-3 text-slate-400">${u.email || '--'}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 font-mono text-[10px]">${u.role}</span></td>
+                    <td class="p-3">${statusBadge}</td>
+                    <td class="p-3 flex items-center gap-1.5">
+                        ${u.role === 'CANDIDATE' ? `<button onclick="viewCandidateReport('${u.id}')" class="px-2 py-1 bg-cyan-950 text-cyan-300 border border-cyan-500/30 rounded font-bold text-[10px]"><i class="fa-solid fa-file-contract"></i> Report</button>` : ''}
+                        ${u.role !== 'ADMIN' ? `<button onclick="toggleUserLock('${u.id}')" class="px-2 py-1 ${lockBtnClass} rounded font-semibold text-[10px]">${lockBtnText}</button>` : '<span class="text-slate-500 text-[10px] italic">Master</span>'}
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function filterUserTable() {
+            const q = document.getElementById('user-search-input').value.toLowerCase();
+            const filtered = cachedUsers.filter(u => 
+                u.id.toLowerCase().includes(q) || 
+                u.full_name.toLowerCase().includes(q) ||
+                (u.email && u.email.toLowerCase().includes(q))
+            );
+            renderUserTable(filtered);
+        }
+
+        async function toggleUserLock(userId) {
+            try {
+                const res = await fetch(`/api/admin/users/${userId}/lock`, { method: 'POST' });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    loadUsers();
+                } else {
+                    alert(data.message || "Failed to toggle user lock");
+                }
+            } catch(e) {}
         }
 
         function openCreateUserModal() {
             document.getElementById('create-user-modal').classList.remove('hidden');
         }
+
         function closeCreateUserModal() {
             document.getElementById('create-user-modal').classList.add('hidden');
         }
 
-        async function handleAdminCreateUser(e) {
+        async function handleCreateUser(e) {
             e.preventDefault();
-            const id = document.getElementById('adm-user-id').value;
-            const name = document.getElementById('adm-user-name').value;
-            const role = document.getElementById('adm-user-role').value;
+            const id = document.getElementById('new-user-id').value.trim();
+            const name = document.getElementById('new-user-name').value.trim();
+            const role = document.getElementById('new-user-role').value;
+            const pass = document.getElementById('new-user-pass').value.trim();
 
             try {
                 const res = await fetch('/api/admin/users', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id: id, name: name, role: role })
+                    body: JSON.stringify({ id: id, name: name, role: role, password: pass })
                 });
                 const data = await res.json();
                 if (data.status === 'success') {
-                    alert(`User ${name} (${id}) Created Successfully! Audit Record Added.`);
                     closeCreateUserModal();
-                    loadAuditLogs();
+                    loadUsers();
+                } else {
+                    alert(data.message || "Account creation failed");
                 }
-            } catch(err) {
-                alert("Error creating user: " + err);
+            } catch(e) {
+                alert("Network error creating account");
             }
         }
 
-        async function adminAction(action) {
-            if (action === 'terminate' && !confirm("Are you sure you want to TERMINATE the candidate's exam session?")) return;
-            
+        async function loadSessions() {
+            const container = document.getElementById('active-sessions-container');
+            if (!container) return;
+
             try {
-                const res = await fetch('/api/admin/sessions/EG-2026-09-23-000001/action', {
+                const res = await fetch('/api/admin/sessions');
+                const sessions = await res.json();
+
+                if (!sessions || sessions.length === 0) {
+                    container.innerHTML = `<div class="p-6 text-center text-slate-500">No active test sessions found.</div>`;
+                    return;
+                }
+
+                container.innerHTML = sessions.map(s => {
+                    return `
+                    <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <span class="font-bold text-white text-sm">${s.candidate_name || s.candidate_id}</span>
+                                <span class="text-slate-400 ml-2 font-mono text-[11px]">ID: ${s.session_id}</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full font-bold text-[10px] ${s.session_status === 'ACTIVE' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">${s.session_status}</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+                            <button onclick="viewCandidateReport('${s.candidate_id}')" class="px-3 py-1.5 bg-cyan-950 text-cyan-300 border border-cyan-500/30 rounded-lg font-bold text-xs"><i class="fa-solid fa-file-waveform"></i> View Report</button>
+                            <button onclick="executeSessionAction('${s.session_id}', 'warning')" class="px-3 py-1.5 bg-amber-600/80 hover:bg-amber-500 text-white rounded-lg font-bold text-xs">Send Warning</button>
+                            <button onclick="executeSessionAction('${s.session_id}', 'pause')" class="px-3 py-1.5 bg-indigo-600/80 hover:bg-indigo-500 text-white rounded-lg font-bold text-xs">Pause</button>
+                            <button onclick="executeSessionAction('${s.session_id}', 'resume')" class="px-3 py-1.5 bg-emerald-600/80 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs">Resume</button>
+                            <button onclick="executeSessionAction('${s.session_id}', 'extra-time')" class="px-3 py-1.5 bg-cyan-600/80 hover:bg-cyan-500 text-white rounded-lg font-bold text-xs">+10m Time</button>
+                            <button onclick="executeSessionAction('${s.session_id}', 'terminate')" class="px-3 py-1.5 bg-rose-700/80 hover:bg-rose-600 text-white rounded-lg font-bold text-xs">Terminate</button>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            } catch(e) {}
+        }
+
+        async function executeSessionAction(sessionId, action) {
+            let msg = null;
+            if (action === 'warning') {
+                msg = prompt("Enter warning alert to display on student screen:", "Please keep your face visible and eyes centered on the test workspace.");
+                if (!msg) return;
+            }
+
+            try {
+                const res = await fetch(`/api/admin/sessions/${sessionId}/action`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: action })
+                    body: JSON.stringify({ action: action, message: msg })
                 });
                 const data = await res.json();
-                alert(`Admin Action executed: ${action.toUpperCase()}`);
-            } catch(e) {
-                alert("Action failed: " + e);
-            }
+                if (data.status === 'success') {
+                    loadSessions();
+                    refreshDashboardData();
+                }
+            } catch(e) {}
+        }
+
+        async function loadProctors() {
+            const container = document.getElementById('proctor-cards-container');
+            if (!container) return;
+
+            try {
+                const res = await fetch('/api/admin/proctors');
+                const proctors = await res.json();
+
+                container.innerHTML = proctors.map(p => {
+                    const statusClass = p.status === 'BUSY' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300';
+                    return `
+                    <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white text-sm">${p.name}</span>
+                            <span class="px-2 py-0.5 rounded font-bold text-[10px] ${statusClass}">${p.status}</span>
+                        </div>
+                        <div class="text-slate-400 text-[11px]">Active Candidates: <strong class="text-cyan-300 font-mono">${p.assigned} / ${p.capacity} Capacity</strong></div>
+                        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                            <div class="${p.status === 'BUSY' ? 'bg-amber-400' : 'bg-emerald-400'} h-full" style="width: ${p.load_percent}%"></div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            } catch(e) {}
+        }
+
+        async function loadExamQuestions() {
+            const container = document.getElementById('exam-questions-list');
+            if (!container) return;
+
+            try {
+                const res = await fetch('/api/exam/questions');
+                const data = await res.json();
+                const qList = data.questions || [];
+
+                container.innerHTML = qList.map((q, idx) => {
+                    return `
+                    <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs space-y-1">
+                        <div class="flex justify-between font-bold text-white">
+                            <span>#${idx + 1}. [Section ${q.section}] ${q.title}</span>
+                            <span class="text-cyan-400 font-mono">+${q.marks} Marks</span>
+                        </div>
+                        <p class="text-slate-400 text-[11px]">${q.q}</p>
+                    </div>
+                    `;
+                }).join('');
+            } catch(e) {}
         }
 
         async function loadAuditLogs() {
             try {
                 const res = await fetch('/api/admin/audit-logs');
                 const logs = await res.json();
-                const body = document.getElementById('audit-log-body');
-                if (logs && logs.length > 0) {
-                    body.innerHTML = logs.map(l => `
-                        <tr>
-                            <td class="p-3 text-cyan-400">${l.audit_id}</td>
-                            <td class="p-3 text-white">${l.admin_id}</td>
-                            <td class="p-3 text-emerald-400 font-bold">${l.action}</td>
-                            <td class="p-3 text-slate-300">${l.target_id}</td>
-                            <td class="p-3 text-slate-400">${l.timestamp}</td>
-                        </tr>
-                    `).join('');
-                }
+                cachedAuditLogs = logs;
+                renderAuditLogs(logs);
             } catch(e) {}
         }
-        loadAuditLogs();
 
-        async function generateReportPDF() {
-            try {
-                const res = await fetch('/api/generate_report', { method: 'POST' });
-                const data = await res.json();
-                if (data.download_url) {
-                    alert("PDF Report Generated! Downloading...");
-                    window.open(data.download_url, '_blank');
-                }
-            } catch(e) {
-                alert("Report Generation failed: " + e);
+        function renderAuditLogs(logs) {
+            const tbody = document.getElementById('audit-table-body');
+            if (!tbody) return;
+
+            if (!logs || logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">No audit logs recorded.</td></tr>`;
+                return;
             }
+
+            tbody.innerHTML = logs.map(l => {
+                return `
+                <tr class="hover:bg-slate-900/50">
+                    <td class="p-2.5 text-cyan-400 font-mono text-[11px]">#${l.audit_id}</td>
+                    <td class="p-2.5 text-white font-bold">${l.action_type || l.action}</td>
+                    <td class="p-2.5 text-purple-300 font-mono text-[11px]">${l.actor_id || l.admin_id}</td>
+                    <td class="p-2.5 text-slate-300">${l.details || l.reason || '--'}</td>
+                    <td class="p-2.5 text-slate-400 text-[11px]">${l.timestamp}</td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function filterAuditLogs() {
+            const q = document.getElementById('audit-filter-input').value.toLowerCase();
+            const filtered = cachedAuditLogs.filter(l => 
+                (l.action_type && l.action_type.toLowerCase().includes(q)) ||
+                (l.action && l.action.toLowerCase().includes(q)) ||
+                (l.actor_id && l.actor_id.toLowerCase().includes(q))
+            );
+            renderAuditLogs(filtered);
+        }
+
+        async function loadEvidence() {
+            const container = document.getElementById('evidence-list-container');
+            if (!container) return;
+
+            try {
+                const res = await fetch('/api/admin/evidence');
+                const events = await res.json();
+
+                if (!events || events.length === 0) {
+                    container.innerHTML = `<div class="p-8 text-center text-slate-500">No violation evidence recorded yet.</div>`;
+                    return;
+                }
+
+                container.innerHTML = events.map(ev => {
+                    return `
+                    <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-rose-400 block">${ev.event_type}</span>
+                            <span class="text-slate-400 text-[11px]">Session: ${ev.session_id} | Model: ${ev.source_model}</span>
+                        </div>
+                        <span class="text-slate-400 font-mono text-[11px]">${ev.timestamp}</span>
+                    </div>
+                    `;
+                }).join('');
+            } catch(e) {}
+        }
+
+        async function loadHealth() {
+            try {
+                const res = await fetch('/api/admin/health');
+                const h = await res.json();
+                if (h.cpu_percent !== undefined) document.getElementById('health-cpu-val').textContent = `${h.cpu_percent}%`;
+                if (h.ram_used_gb !== undefined) document.getElementById('health-ram-val').textContent = `${h.ram_used_gb} GB`;
+            } catch(e) {}
         }
 
         async function viewCandidateReport(studentId) {
-            studentId = studentId || 'STUDENT_001';
             try {
                 const res = await fetch(`/api/admin/candidate_report/${studentId}`);
                 const data = await res.json();
-                
-                document.getElementById('rep-student-name').innerText = data.student_name || 'Candidate Student';
-                document.getElementById('rep-student-id').innerText = data.student_id || studentId;
-                document.getElementById('rep-student-course').innerText = data.student_course || 'CS 137';
-                document.getElementById('rep-session-id').innerText = data.session_id || 'EG-2026-09-23-000001';
-                
-                document.getElementById('rep-integrity-index').innerText = (data.integrity_index !== undefined ? data.integrity_index : 95) + '%';
-                document.getElementById('rep-cheating-prob').innerText = (data.cheating_probability !== undefined ? data.cheating_probability : 5) + '%';
-                
-                const badge = document.getElementById('rep-risk-badge');
-                const level = data.risk_level || 'LOW';
-                badge.innerText = `${level} RISK`;
-                if (level === 'CRITICAL' || level === 'HIGH') {
-                    badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 text-[10px] font-black uppercase tracking-wider';
-                } else if (level === 'MODERATE') {
-                    badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[10px] font-black uppercase tracking-wider';
-                } else {
-                    badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-black uppercase tracking-wider';
-                }
+
+                document.getElementById('rep-student-header').textContent = `Student: ${data.student_name} (${data.student_id}) | Paper: ${data.student_course}`;
+                document.getElementById('rep-integrity-val').textContent = `${data.integrity_index || 95}%`;
+                document.getElementById('rep-risk-val').textContent = `${data.cheating_probability || 5}%`;
                 
                 const m = data.metrics || {};
-                document.getElementById('rep-copy-attempts').innerText = m.copy_attempts || 0;
-                document.getElementById('rep-screenshot-attempts').innerText = m.screenshot_attempts || 0;
-                document.getElementById('rep-tab-switches').innerText = m.tab_switches || 0;
-                document.getElementById('rep-multi-person-warnings').innerText = m.multi_person_warnings || 0;
-                
-                // ML Evaluation metrics
-                const ml = data.ml_evaluation || {};
-                if (document.getElementById('rep-ml-risk')) {
-                    document.getElementById('rep-ml-risk').innerText = ml.ml_risk_level || level;
-                    document.getElementById('rep-ml-conf').innerText = (ml.ml_confidence || 98.2) + '%';
-                    const isAnom = ml.behavioral_anomaly;
-                    document.getElementById('rep-ml-anomaly').innerText = isAnom ? 'ANOMALOUS OUTLIER' : 'NORMAL (INLIER)';
-                    document.getElementById('rep-ml-anomaly').className = isAnom ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold';
-                    document.getElementById('rep-ml-anom-score').innerText = (ml.anomaly_score !== undefined ? (ml.anomaly_score > 0 ? '+' : '') + ml.anomaly_score : '+0.082');
-                }
-                
-                const flagsContainer = document.getElementById('rep-warning-flags-container');
-                if (data.warning_flags && data.warning_flags.length > 0) {
-                    flagsContainer.innerHTML = data.warning_flags.map(f => `
-                        <div class="px-2.5 py-1.5 bg-slate-900 border border-amber-500/30 rounded-xl text-amber-300 font-mono text-[11px] flex items-center justify-between">
-                            <span><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1.5"></i> ${f}</span>
-                            <span class="text-[9px] bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-200 font-bold">FLAGGED</span>
-                        </div>
-                    `).join('');
+                document.getElementById('rep-tabs-val').textContent = m.tab_switches || 0;
+                document.getElementById('rep-copy-val').textContent = m.copy_attempts || 0;
+
+                const eventsList = document.getElementById('rep-events-list');
+                const warnings = data.warning_flags || [];
+                if (warnings.length > 0) {
+                    eventsList.innerHTML = warnings.map(w => `<div class="p-2 rounded bg-rose-950/40 border border-rose-900/40 text-rose-300 font-mono text-[11px]">${w}</div>`).join('');
                 } else {
-                    flagsContainer.innerHTML = '<div class="text-slate-500 italic text-[11px] p-2">No severe warning flags recorded for this session. System operating within normal parameters.</div>';
+                    eventsList.innerHTML = `<div class="text-emerald-400 font-medium"><i class="fa-solid fa-check"></i> Clean Session: No severe malpractice warnings recorded.</div>`;
                 }
-                
+
                 document.getElementById('candidate-report-modal').classList.remove('hidden');
-            } catch(err) {
-                alert("Failed to load candidate malpractice report: " + err);
+            } catch(e) {
+                alert("Error fetching candidate report");
             }
         }
 
         function closeCandidateReportModal() {
             document.getElementById('candidate-report-modal').classList.add('hidden');
         }
+
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+            } catch(e) {}
+            window.location.href = '/login';
+        }
+
+        // Initialize dashboard
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshDashboardData();
+            setInterval(refreshDashboardData, 10000);
+        });
     </script>
 </body>
 </html>

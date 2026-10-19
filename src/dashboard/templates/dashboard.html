@@ -49,9 +49,9 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                 Engine Active
             </span>
-            <a href="/login" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition border border-slate-700 flex items-center gap-1.5">
+            <button onclick="handleLogout()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition border border-slate-700 flex items-center gap-1.5">
                 <i class="fa-solid fa-right-from-bracket"></i> Logout
-            </a>
+            </button>
             <span class="text-xs text-slate-400 font-mono" id="clock">--:--:--</span>
         </div>
     </header>
@@ -475,6 +475,13 @@
                 btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Export Integrity Report';
                 btn.disabled = false;
             }
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+            } catch(e) {}
+            window.location.href = '/login';
         }
 
         setInterval(fetchStats, 2000);

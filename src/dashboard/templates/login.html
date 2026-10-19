@@ -3,164 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRJ 137 Proctoring System - Portal Gateway</title>
+    <title>PRJ 137 Proctoring System - Examination Portal</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .glass-card {
-            background: rgba(10, 15, 30, 0.82);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(13, 21, 38, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
-        @keyframes glow-pulse-cyan {
-            0%, 100% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.25); }
-            50% { box-shadow: 0 0 45px rgba(20, 184, 166, 0.55); }
+        .focus-ring-cyan:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
         }
-        @keyframes glow-pulse-violet {
-            0%, 100% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.25); }
-            50% { box-shadow: 0 0 45px rgba(217, 70, 239, 0.55); }
-        }
-        .glow-box-cyan {
-            animation: glow-pulse-cyan 4s infinite ease-in-out;
-        }
-        .glow-box-violet {
-            animation: glow-pulse-violet 4s infinite ease-in-out;
+        .focus-ring-purple:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
         }
     </style>
 </head>
 <body class="bg-[#070b14] text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-white relative overflow-x-hidden">
 
-    <!-- Background Ambient Glowing Orbs -->
-    <div class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Subtle Ambient Background Accents -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-purple-600/5 rounded-full blur-[140px] pointer-events-none"></div>
 
-    <!-- Header -->
-    <header class="glass-card border-b border-cyan-500/20 px-6 py-4 shadow-2xl relative z-20">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Official Header Bar -->
+    <header class="glass-card border-b border-slate-800/80 px-6 py-4 shadow-xl sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-500 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/30 font-black text-2xl tracking-tighter">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/20 font-black text-xl tracking-tight">
                     137
                 </div>
                 <div>
-                    <h1 class="text-2xl font-black bg-gradient-to-r from-white via-cyan-200 to-emerald-300 bg-clip-text text-transparent tracking-wide">
+                    <h1 class="text-xl font-black text-white tracking-wide">
                         PRJ 137 PROCTORING SYSTEM
                     </h1>
-                    <p class="text-xs text-cyan-400 font-bold tracking-wider uppercase">Next-Gen AI Examination & Telemetry Portal</p>
+                    <p class="text-xs text-cyan-400 font-semibold tracking-wider uppercase">Next-Gen Examination & AI Telemetry Gateway</p>
                 </div>
             </div>
+
             <div class="flex items-center gap-3">
-                <button onclick="openRegistrationModal()" class="px-4 py-2.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs rounded-xl shadow-lg shadow-emerald-500/30 transition flex items-center gap-2 border border-emerald-300/40 transform hover:scale-105">
-                    <i class="fa-solid fa-user-plus text-sm"></i> Register Student Candidate
-                </button>
-                <div class="text-xs text-slate-300 font-mono bg-slate-900/90 px-3.5 py-2 rounded-xl border border-cyan-500/30 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="text-emerald-400 font-bold">SYSTEM ACTIVE</span>
+                <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-300 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>System Online</span>
                 </div>
+                <button onclick="openRegistrationModal()" class="px-3.5 py-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-plus text-xs"></i> Register Candidate
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Container: Dual Separated Login Portals -->
-    <main class="flex-1 max-w-5xl mx-auto w-full p-6 flex flex-col justify-center my-6 relative z-10">
+    <!-- Main Container: Dual Examination Portals -->
+    <main class="flex-1 max-w-5xl mx-auto w-full p-4 sm:p-6 flex flex-col justify-center my-4 relative z-10">
 
-        <div class="text-center mb-10 space-y-3">
-            <span class="px-4 py-1.5 rounded-full text-xs font-black bg-cyan-500/10 text-cyan-300 border border-cyan-500/40 uppercase tracking-widest shadow-inner">
+        <!-- Global Alert Box -->
+        <div id="login-alert" class="hidden mb-6 p-4 rounded-xl border text-xs font-medium flex items-center gap-3 transition"></div>
+
+        <div class="text-center mb-8 space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 uppercase tracking-wider">
                 ⚡ Secure Examination Gateway
             </span>
-            <h2 class="text-4xl font-black text-white tracking-tight">Examination Portal</h2>
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Examination Portal</h2>
             <p class="text-sm text-slate-400 max-w-lg mx-auto leading-relaxed">
-                Log in as a candidate to begin your computer-based evaluation or access the proctor administration console.
+                Log in as a candidate to verify your hardware and begin the evaluation, or access the proctor administration console.
             </p>
         </div>
 
         <!-- Portal Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
 
-            <!-- Card 1: Student Candidate Portal (Emerald & Cyan Theme) -->
-            <div class="glass-card border border-cyan-500/30 rounded-3xl p-8 shadow-2xl hover:border-cyan-400/80 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group glow-box-cyan">
-                <div class="absolute -top-12 -right-12 w-48 h-48 bg-cyan-500/15 rounded-full blur-3xl group-hover:bg-cyan-500/30 transition"></div>
-
+            <!-- Card 1: Student Candidate Portal -->
+            <div class="glass-card border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 sm:p-8 shadow-xl transition-all duration-200 flex flex-col justify-between relative overflow-hidden group">
                 <div class="space-y-5 relative z-10">
                     <div class="flex items-center justify-between">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-teal-600 text-slate-950 flex items-center justify-center text-2xl font-black shadow-lg shadow-cyan-500/40">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center text-xl font-bold shadow-md shadow-cyan-500/30">
                             <i class="fa-solid fa-graduation-cap"></i>
                         </div>
-                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full font-bold text-[10px] uppercase tracking-wider">
+                        <span class="px-2.5 py-1 bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 rounded-full font-bold text-[10px] uppercase tracking-wider">
                             Candidate Portal
                         </span>
                     </div>
 
                     <div>
-                        <h3 class="text-2xl font-black text-white">Student Examination Portal</h3>
-                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Access CBT Questions, MCQs, and Multi-Language Coding Sandbox</p>
+                        <h3 class="text-xl font-extrabold text-white">Student Candidate Login</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Enter your designated Candidate Roll No / ID and Exam Passcode to launch your verified workspace.</p>
                     </div>
 
                     <!-- Student Login Form -->
-                    <form onsubmit="handleLogin(event, 'student')" class="space-y-4 pt-2">
+                    <form onsubmit="handleLogin(event, 'student')" class="space-y-4 pt-1">
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Student Roll No / ID:</label>
-                            <input type="text" id="student-id" value="STUDENT_001" required placeholder="e.g. STUDENT_001" class="w-full bg-slate-950/90 border border-cyan-900/80 rounded-xl px-4 py-3 text-xs text-cyan-200 focus:outline-none focus:border-cyan-400 font-mono transition shadow-inner">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Exam Passcode:</label>
-                            <input type="password" id="student-pass" value="123456" required placeholder="••••••" class="w-full bg-slate-950/90 border border-cyan-900/80 rounded-xl px-4 py-3 text-xs text-cyan-200 focus:outline-none focus:border-cyan-400 font-mono transition shadow-inner">
+                            <label for="student-id" class="block text-xs font-bold text-slate-300 mb-1.5">Candidate ID / Roll No:</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs pointer-events-none">
+                                    <i class="fa-solid fa-id-badge"></i>
+                                </span>
+                                <input type="text" id="student-id" required placeholder="Enter Candidate ID (e.g. STUDENT_001)" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-cyan-200 font-mono focus-ring-cyan transition">
+                            </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-cyan-500/30 transition flex items-center justify-center gap-2 mt-4 transform hover:scale-[1.02]">
-                            <i class="fa-solid fa-right-to-bracket text-sm"></i> Login & Launch Student Verification
+                        <div>
+                            <label for="student-pass" class="block text-xs font-bold text-slate-300 mb-1.5">Exam Passcode:</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs pointer-events-none">
+                                    <i class="fa-solid fa-key"></i>
+                                </span>
+                                <input type="password" id="student-pass" required placeholder="Enter Exam Passcode" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-9 pr-10 py-2.5 text-xs text-cyan-200 font-mono focus-ring-cyan transition">
+                                <button type="button" onclick="togglePassVisibility('student-pass', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 text-xs" title="Toggle visibility" aria-label="Toggle password visibility">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-login-student" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold rounded-xl text-xs shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2 mt-4">
+                            <i class="fa-solid fa-right-to-bracket text-xs"></i> Login as Candidate
                         </button>
                     </form>
                 </div>
 
-                <!-- Quick Helper -->
                 <div class="mt-6 pt-4 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400 relative z-10">
-                    <span>Default Student: <code class="text-cyan-300 font-mono font-bold">STUDENT_001 / 123456</code></span>
-                    <button onclick="autofillStudent()" class="text-cyan-400 hover:text-cyan-300 font-bold underline">Autofill</button>
+                    <span>New Candidate?</span>
+                    <button type="button" onclick="openRegistrationModal()" class="text-cyan-400 hover:text-cyan-300 font-bold hover:underline">Register Here</button>
                 </div>
             </div>
 
-            <!-- Card 2: Admin Proctor Portal (Violet & Magenta Theme) -->
-            <div class="glass-card border border-violet-500/30 rounded-3xl p-8 shadow-2xl hover:border-violet-400/80 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group glow-box-violet">
-                <div class="absolute -top-12 -right-12 w-48 h-48 bg-violet-500/15 rounded-full blur-3xl group-hover:bg-violet-500/30 transition"></div>
-
+            <!-- Card 2: Admin Proctor Portal -->
+            <div class="glass-card border border-slate-800 hover:border-purple-500/50 rounded-2xl p-6 sm:p-8 shadow-xl transition-all duration-200 flex flex-col justify-between relative overflow-hidden group">
                 <div class="space-y-5 relative z-10">
                     <div class="flex items-center justify-between">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-violet-500/40">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl font-bold shadow-md shadow-purple-500/30">
                             <i class="fa-solid fa-user-shield"></i>
                         </div>
-                        <span class="px-3 py-1 bg-violet-500/20 text-violet-300 border border-violet-500/40 rounded-full font-bold text-[10px] uppercase tracking-wider">
-                            Proctor Admin Access
+                        <span class="px-2.5 py-1 bg-purple-500/15 text-purple-300 border border-purple-500/30 rounded-full font-bold text-[10px] uppercase tracking-wider">
+                            Administration Access
                         </span>
                     </div>
 
                     <div>
-                        <h3 class="text-2xl font-black text-white">Admin Proctor Dashboard</h3>
-                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Monitor Live AI Telemetry, 3D Head Pose, Malpractice Logs & Interventions</p>
+                        <h3 class="text-xl font-extrabold text-white">Admin Proctor Dashboard</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Authorized access to live telemetry, session interventions, risk analytics, and audit management.</p>
                     </div>
 
                     <!-- Admin Login Form -->
-                    <form onsubmit="handleLogin(event, 'admin')" class="space-y-4 pt-2">
+                    <form onsubmit="handleLogin(event, 'admin')" class="space-y-4 pt-1">
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Admin Username:</label>
-                            <input type="text" id="admin-user" value="admin" required placeholder="admin" class="w-full bg-slate-950/90 border border-violet-900/80 rounded-xl px-4 py-3 text-xs text-violet-200 focus:outline-none focus:border-violet-400 font-mono transition shadow-inner">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1.5">Password:</label>
-                            <input type="password" id="admin-pass" value="admin123" required placeholder="••••••••" class="w-full bg-slate-950/90 border border-violet-900/80 rounded-xl px-4 py-3 text-xs text-violet-200 focus:outline-none focus:border-violet-400 font-mono transition shadow-inner">
+                            <label for="admin-user" class="block text-xs font-bold text-slate-300 mb-1.5">Admin Username:</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs pointer-events-none">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="admin-user" required placeholder="Enter Admin Username" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-purple-200 font-mono focus-ring-purple transition">
+                            </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-black rounded-xl text-xs shadow-xl shadow-violet-600/30 transition flex items-center justify-center gap-2 mt-4 transform hover:scale-[1.02]">
-                            <i class="fa-solid fa-shield-halved text-sm"></i> Login as Admin Proctor
+                        <div>
+                            <label for="admin-pass" class="block text-xs font-bold text-slate-300 mb-1.5">Password:</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs pointer-events-none">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="admin-pass" required placeholder="Enter Password" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-9 pr-10 py-2.5 text-xs text-purple-200 font-mono focus-ring-purple transition">
+                                <button type="button" onclick="togglePassVisibility('admin-pass', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 text-xs" title="Toggle visibility" aria-label="Toggle password visibility">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-login-admin" class="w-full py-3 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold rounded-xl text-xs shadow-lg shadow-purple-600/20 transition flex items-center justify-center gap-2 mt-4">
+                            <i class="fa-solid fa-shield-halved text-xs"></i> Login as Admin Proctor
                         </button>
                     </form>
                 </div>
 
-                <!-- Quick Helper -->
                 <div class="mt-6 pt-4 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400 relative z-10">
-                    <span>Default Admin: <code class="text-violet-300 font-mono font-bold">admin / admin123</code></span>
-                    <button onclick="autofillAdmin()" class="text-violet-400 hover:text-violet-300 font-bold underline">Autofill</button>
+                    <span>Role-Based Access Control</span>
+                    <span class="text-purple-400 font-semibold"><i class="fa-solid fa-lock text-[10px]"></i> Protected Session</span>
                 </div>
             </div>
 
@@ -169,63 +191,79 @@
     </main>
 
     <!-- Student Registration Modal -->
-    <div id="register-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-xl z-50 flex items-center justify-center p-4">
-        <div class="glass-card border-2 border-emerald-500/50 rounded-3xl p-7 max-w-lg w-full shadow-2xl space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div id="register-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-reg-title">
+        <div class="glass-card border border-slate-700/80 rounded-2xl p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 flex items-center justify-center text-xl font-black shadow-lg shadow-emerald-500/40">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-lg font-bold shadow-md">
                         <i class="fa-solid fa-user-plus"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-black text-white">Student Registration</h3>
-                        <p class="text-xs text-slate-400">Register candidate credentials into PRJ 137 Database</p>
+                        <h3 id="modal-reg-title" class="text-base font-bold text-white">Candidate Registration</h3>
+                        <p class="text-xs text-slate-400">Enroll new student into PRJ 137 Database</p>
                     </div>
                 </div>
-                <button onclick="closeRegistrationModal()" class="text-slate-400 hover:text-white text-xl px-2 transition"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeRegistrationModal()" class="text-slate-400 hover:text-white text-lg p-1.5 transition" aria-label="Close dialog">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
 
-            <form onsubmit="handleRegistration(event)" class="space-y-4">
+            <!-- Modal Alert Box -->
+            <div id="modal-alert" class="hidden p-3 rounded-lg border text-xs font-medium"></div>
+
+            <form onsubmit="handleRegistration(event)" class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Full Candidate Name:</label>
-                    <input type="text" id="reg-name" required placeholder="e.g. Alex Morgan" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400 transition">
+                    <label for="reg-name" class="block text-xs font-bold text-slate-300 mb-1">Full Candidate Name:</label>
+                    <input type="text" id="reg-name" required placeholder="e.g. Alex Morgan" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus-ring-cyan transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Student Roll No / ID:</label>
-                    <input type="text" id="reg-id" required placeholder="e.g. STUDENT_002" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-cyan-300 focus:outline-none focus:border-emerald-400 font-mono transition">
+                    <label for="reg-id" class="block text-xs font-bold text-slate-300 mb-1">Student Roll No / ID:</label>
+                    <input type="text" id="reg-id" required placeholder="e.g. STUDENT_002" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-cyan-300 font-mono focus-ring-cyan transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Course / Paper Name:</label>
-                    <input type="text" id="reg-course" value="CS 137 - Algorithmic Logic" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400 transition">
+                    <label for="reg-course" class="block text-xs font-bold text-slate-300 mb-1">Course / Evaluation Subject:</label>
+                    <input type="text" id="reg-course" value="CS 137 - Algorithmic Logic" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus-ring-cyan transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Exam Passcode:</label>
-                    <input type="password" id="reg-pass" value="123456" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-cyan-300 focus:outline-none focus:border-emerald-400 font-mono transition">
+                    <label for="reg-pass" class="block text-xs font-bold text-slate-300 mb-1">Exam Passcode:</label>
+                    <input type="password" id="reg-pass" required placeholder="Create secure passcode" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-cyan-300 font-mono focus-ring-cyan transition">
                 </div>
 
-                <div class="pt-3">
-                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-emerald-500/30 transition flex items-center justify-center gap-2 transform hover:scale-[1.02]">
-                        <i class="fa-solid fa-check-circle text-base"></i> Complete Registration & Proceed to Setup
+                <div class="pt-2">
+                    <button type="submit" id="btn-submit-reg" class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i> Complete Registration
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="glass-card border-t border-cyan-500/20 px-6 py-4 text-center text-xs text-slate-400 relative z-20">
-        PRJ 137 Proctoring System &copy; 2026. Official Computer-Based Examination Portal.
+    <!-- Standardized Footer -->
+    <footer class="glass-card border-t border-slate-800/80 px-6 py-4 text-center text-xs text-slate-400 relative z-20">
+        PRJ 137 Proctoring System &copy; 2026. Secure Computer-Based Examination Gateway.
     </footer>
 
-    <!-- Scripting for Login & Registration -->
+    <!-- Client-Side Handlers -->
     <script>
-        function autofillStudent() {
-            document.getElementById('student-id').value = 'STUDENT_001';
-            document.getElementById('student-pass').value = '123456';
+        function showAlert(msg, isError = true) {
+            const el = document.getElementById('login-alert');
+            el.className = isError 
+                ? "mb-6 p-4 rounded-xl border border-rose-500/40 bg-rose-950/60 text-rose-300 text-xs font-medium flex items-center gap-3 transition"
+                : "mb-6 p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/60 text-emerald-300 text-xs font-medium flex items-center gap-3 transition";
+            el.innerHTML = `<i class="fa-solid ${isError ? 'fa-triangle-exclamation text-rose-400' : 'fa-circle-check text-emerald-400'}"></i> <span>${msg}</span>`;
+            el.classList.remove('hidden');
         }
 
-        function autofillAdmin() {
-            document.getElementById('admin-user').value = 'admin';
-            document.getElementById('admin-pass').value = 'admin123';
+        function togglePassVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
         }
 
         function openRegistrationModal() {
@@ -238,28 +276,45 @@
 
         async function handleLogin(e, role) {
             e.preventDefault();
-            let username = (role === 'student') ? document.getElementById('student-id').value : document.getElementById('admin-user').value;
-            let password = (role === 'student') ? document.getElementById('student-pass').value : document.getElementById('admin-pass').value;
+            const btn = role === 'student' ? document.getElementById('btn-login-student') : document.getElementById('btn-login-admin');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Authenticating...`;
+
+            const username = (role === 'student') ? document.getElementById('student-id').value : document.getElementById('admin-user').value;
+            const password = (role === 'student') ? document.getElementById('student-pass').value : document.getElementById('admin-pass').value;
 
             try {
                 const res = await fetch('/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ role: role, username: username, password: password })
+                    body: JSON.stringify({ role: role, username: username.trim(), password: password.trim() })
                 });
                 const data = await res.json();
                 if (data.status === 'success') {
-                    window.location.href = data.redirect;
+                    showAlert("Authentication verified. Redirecting...", false);
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 400);
                 } else {
-                    alert("Invalid Credentials: " + (data.message || "Please check details"));
+                    showAlert(data.message || "Invalid credentials. Please verify your details.");
                 }
             } catch(err) {
-                alert("Login Error: " + err);
+                showAlert("Network connection error: Unable to contact authentication gateway.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
             }
         }
 
         async function handleRegistration(e) {
             e.preventDefault();
+            const modalAlert = document.getElementById('modal-alert');
+            const btn = document.getElementById('btn-submit-reg');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Registering...`;
+
             const name = document.getElementById('reg-name').value;
             const id = document.getElementById('reg-id').value;
             const course = document.getElementById('reg-course').value;
@@ -269,15 +324,28 @@
                 const res = await fetch('/api/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: name, id: id, course: course, password: pass })
+                    body: JSON.stringify({ name: name.trim(), id: id.trim(), course: course.trim(), password: pass.trim() })
                 });
                 const data = await res.json();
                 if (data.status === 'success') {
-                    alert("Registration Successful! Redirecting to System Check & Instructions...");
-                    window.location.href = data.redirect || '/instructions';
+                    modalAlert.className = "p-3 rounded-lg border border-emerald-500/40 bg-emerald-950/60 text-emerald-300 text-xs font-medium flex items-center gap-2";
+                    modalAlert.innerHTML = `<i class="fa-solid fa-circle-check"></i> Registered! Launching workspace...`;
+                    modalAlert.classList.remove('hidden');
+                    setTimeout(() => {
+                        window.location.href = data.redirect || '/instructions';
+                    }, 600);
+                } else {
+                    modalAlert.className = "p-3 rounded-lg border border-rose-500/40 bg-rose-950/60 text-rose-300 text-xs font-medium flex items-center gap-2";
+                    modalAlert.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${data.message || 'Registration failed'}`;
+                    modalAlert.classList.remove('hidden');
                 }
             } catch(err) {
-                alert("Registration Failed: " + err);
+                modalAlert.className = "p-3 rounded-lg border border-rose-500/40 bg-rose-950/60 text-rose-300 text-xs font-medium flex items-center gap-2";
+                modalAlert.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Network connection error.`;
+                modalAlert.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
             }
         }
     </script>
