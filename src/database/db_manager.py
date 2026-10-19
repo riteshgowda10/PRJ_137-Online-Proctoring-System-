@@ -178,6 +178,24 @@ class DatabaseManager:
                 'ADMIN',
                 generate_password_hash('admin123'),
                 'System Administration'
+            ),
+            (
+                'ADMIN_07',
+                'admin 07',
+                'Admin 07',
+                'admin07@examguard.ai',
+                'ADMIN',
+                generate_password_hash('123456'),
+                'System Administration'
+            ),
+            (
+                'ADMIN_07_ALT',
+                'admin07',
+                'Admin 07',
+                'admin_07@examguard.ai',
+                'ADMIN',
+                generate_password_hash('123456'),
+                'System Administration'
             )
         ]
 

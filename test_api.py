@@ -82,4 +82,11 @@ audit = test('Admin Audit Logs', '/api/admin/audit-logs')
 if audit and 'logs' in audit:
     print(f"Audit Logs -> Total events recorded: {len(audit['logs'])}")
 
+# 13. Admin 07 Login
+admin07_res = test('Admin 07 Login (with space)', '/api/login', 'POST', {'role': 'admin', 'username': 'admin 07', 'password': '123456'})
+print("Admin 07 Login Result:", admin07_res)
+
+admin07_nospace = test('Admin07 Login (no space)', '/api/login', 'POST', {'role': 'admin', 'username': 'admin07', 'password': '123456'})
+print("Admin07 Login Result:", admin07_nospace)
+
 print("=== All Verification Tests Completed Successfully ===")
