@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Machine Learning Training Pipeline
+PRJ 137 Online Proctoring System - Machine Learning Training Pipeline
 Trains, benchmarks, evaluates, and serializes the 3 Core ML Models:
 
 Model 1: Multi-Modal Malpractice Risk Classifier (Random Forest / Gradient Boosted)
@@ -274,7 +274,7 @@ def train_candidate_anomaly_detector():
 # ==============================================================================
 if __name__ == '__main__':
     start_time = datetime.now()
-    log_report(f"EXAMGUARD AI (PRJ 137) - MODEL TRAINING PIPELINE STARTED AT {start_time}")
+    log_report(f"PRJ 137 ONLINE PROCTORING SYSTEM - MODEL TRAINING PIPELINE STARTED AT {start_time}")
     
     m1_res = train_malpractice_risk_model()
     m2_res = train_head_pose_gaze_model()
@@ -295,7 +295,7 @@ if __name__ == '__main__':
     # Save training report markdown
     report_md_path = os.path.join(DOCS_DIR, 'MODEL_TRAINING_REPORT.md')
     with open(report_md_path, 'w', encoding='utf-8') as f:
-        f.write("# EXAMGUARD AI (PRJ 137) - ML MODEL TRAINING & BENCHMARK REPORT\n\n")
+        f.write("# PRJ 137 ONLINE PROCTORING SYSTEM - ML MODEL TRAINING & BENCHMARK REPORT\n\n")
         f.write(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
         f.write("```\n")
         f.write("\n".join(report_lines))

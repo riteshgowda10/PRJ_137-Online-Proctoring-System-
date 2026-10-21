@@ -1,6 +1,6 @@
-# EXAMGUARD AI — ML MODEL & VISION DETECTOR SPECIFICATION
+# PRJ 137 ONLINE PROCTORING SYSTEM — ML MODEL & VISION DETECTOR SPECIFICATION
 
-This document details all machine learning models, computer vision algorithms, inputs, outputs, thresholds, and performance targets utilized by **EXAMGUARD AI**.
+This document details all machine learning models, computer vision algorithms, inputs, outputs, thresholds, and performance targets utilized by **PRJ 137 ONLINE PROCTORING SYSTEM**.
 
 ---
 
@@ -20,7 +20,7 @@ This document details all machine learning models, computer vision algorithms, i
 
 ## 2. Standardized Detector Architecture Interface
 
-All detector classes in EXAMGUARD AI conform conceptually to a single unified base interface:
+All detector classes in PRJ 137 ONLINE PROCTORING SYSTEM conform conceptually to a single unified base interface:
 
 ```python
 class BaseDetector:
@@ -45,7 +45,7 @@ class BaseDetector:
 
 ## 3. High-Precision Temporal Validation Rules
 
-To prevent false alarms caused by transient single-frame glitches or quick natural blinks, EXAMGUARD AI enforces strict temporal debouncing:
+To prevent false alarms caused by transient single-frame glitches or quick natural blinks, PRJ 137 ONLINE PROCTORING SYSTEM enforces strict temporal debouncing:
 
 1. **Face Disappearance**: Requires absence for $> 5.0$ consecutive seconds before emitting a `FACE_DISAPPEARED` event.
 2. **Multiple Faces**: Requires $\ge 2$ high-confidence faces ($p > 0.90$) for $\ge 5$ consecutive frames before emitting a `MULTIPLE_FACES` event.

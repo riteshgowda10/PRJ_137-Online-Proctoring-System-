@@ -1,14 +1,14 @@
-# EXAMGUARD AI — ML MODEL & VISION PIPELINE AUDIT
+# PRJ 137 ONLINE PROCTORING SYSTEM — ML MODEL & VISION PIPELINE AUDIT
 
 **Audit Date**: 2026-09-24  
 **Auditor**: ML & Computer Vision Engineering Team  
-**Scope**: All machine learning models, computer vision detectors, dependencies, datasets, backend inference pipelines, and API integrations in ExamGuard AI (PRJ 137).
+**Scope**: All machine learning models, computer vision detectors, dependencies, datasets, backend inference pipelines, and API integrations in PRJ 137 Online Proctoring System.
 
 ---
 
 ## 1. Executive Summary
 
-This audit assesses the state of machine learning, computer vision, data pipelines, and architectural modularity in ExamGuard AI. The existing project has established core prototypes (PyTorch MTCNN, YOLOv8n, MediaPipe FaceMesh heuristics, and synthetic-trained ensemble classifiers), but exhibits key architectural bottlenecks:
+This audit assesses the state of machine learning, computer vision, data pipelines, and architectural modularity in PRJ 137 Online Proctoring System. The existing project has established core prototypes (PyTorch MTCNN, YOLOv8n, MediaPipe FaceMesh heuristics, and synthetic-trained ensemble classifiers), but exhibits key architectural bottlenecks:
 
 1. **Redundant Inference Passes**: Multiple detectors independently execute inference on identical video frames (e.g., MTCNN instantiated separately in both `face_detection.py` and `multi_face.py`).
 2. **Missing Identity Verification**: Face detection exists, but candidate biometric identity verification (enrolled face representation vs. exam-time candidate verification) is not yet implemented.

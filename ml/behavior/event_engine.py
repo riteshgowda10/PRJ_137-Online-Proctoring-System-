@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Temporal Behavior & Event Engine
+PRJ 137 Online Proctoring System - Temporal Behavior & Event Engine
 Evaluates multi-frame streaming telemetry over temporal sliding windows.
 Debounces transient blips, verifies sustained conditions, applies cooldowns, and generates structured events.
 """

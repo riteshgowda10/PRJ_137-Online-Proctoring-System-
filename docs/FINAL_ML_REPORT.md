@@ -1,4 +1,4 @@
-# EXAMGUARD AI (PRJ 137) — FINAL MACHINE LEARNING & VISION REPORT
+# PRJ 137 ONLINE PROCTORING SYSTEM — FINAL MACHINE LEARNING & VISION REPORT
 
 **Execution Date**: 2026-09-24  
 **Project**: AI-Based Online Examination Proctoring System  
@@ -8,7 +8,7 @@
 ---
 
 ## 1. Machine Learning Architecture Summary
-ExamGuard AI implements a multi-stage modular vision architecture:
+PRJ 137 Online Proctoring System implements a multi-stage modular vision architecture:
 1. **Visual Feature Extractors**: YOLOv8n object detection, MTCNN face detection, MediaPipe FaceMesh landmark geometry, and FaceNet InceptionResnetV1 biometric representation.
 2. **Temporal Behavior State Machine**: Sliding window temporal debouncing (4s disappearance, 5 consecutive frames for multiple persons, 2s head pose threshold, 8s alert cooldown).
 3. **Configurable Risk Scoring Engine**: Transparent weighted formula translating multi-modal telemetry events into a normalized Candidate Integrity Risk Indicator ($0 - 100$).
@@ -19,7 +19,7 @@ ExamGuard AI implements a multi-stage modular vision architecture:
 
 | Model Name | Role | Framework | Status | Origin | Checkpoint Location |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ExamGuard-YOLOv8n** | Prohibited device & person detection | PyTorch / Ultralytics | **Fine-Tuned** | Fine-tuned on proctoring dataset | `models/object_detection/best.pt` |
+| **PRJ 137 Online Proctoring System-YOLOv8n** | Prohibited device & person detection | PyTorch / Ultralytics | **Fine-Tuned** | Fine-tuned on proctoring dataset | `models/object_detection/best.pt` |
 | **FaceNet-InceptionResnetV1** | Candidate biometric identity verification | PyTorch / `facenet-pytorch` | **Reused** | Pre-trained on VGGFace2 | PyTorch Hub Cache |
 | **MTCNN-Cascade** | Primary & secondary face detection | PyTorch / `facenet-pytorch` | **Reused** | Pre-trained 3-stage cascade | PyTorch Hub Cache |
 | **Malpractice-RF** | Multi-modal risk indicator classifier | Scikit-Learn | **Trained** | Trained (150 balanced trees) | `models/malpractice_risk_model.pkl` |
@@ -70,7 +70,7 @@ ExamGuard AI implements a multi-stage modular vision architecture:
 ## 5. False Positives, False Negatives & Limitations
 1. **False Positives**: Candidate adjusting eyeglasses can momentarily trigger looking-away flags; handheld rectangular objects (calculators, wallets) can resemble cell phones at long distances.
 2. **False Negatives**: Earphones obscured beneath long hair or low-resolution camera streams cannot be reliably captured by visual detection alone.
-3. **Safety Guarantee**: ExamGuard AI outputs **advisory risk indicators** only. No automated disqualification or punitive action is taken without manual human proctor review.
+3. **Safety Guarantee**: PRJ 137 Online Proctoring System outputs **advisory risk indicators** only. No automated disqualification or punitive action is taken without manual human proctor review.
 
 ---
 

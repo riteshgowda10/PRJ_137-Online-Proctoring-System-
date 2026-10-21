@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Programmatic Object Detection Engine
+PRJ 137 Online Proctoring System - Programmatic Object Detection Engine
 High-throughput inference detector for integration into the real-time proctoring pipeline.
 """
 

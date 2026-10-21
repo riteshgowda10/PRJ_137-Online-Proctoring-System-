@@ -1,4 +1,4 @@
-# ExamGuard AI (PRJ 137) - Proctoring Behavior & Risk Engine Configuration
+# PRJ 137 Online Proctoring System - Proctoring Behavior & Risk Engine Configuration
 # Configurable weights, temporal debounce windows, and risk indicator thresholds.
 # These values are configurable operational baselines and not deterministic proofs of cheating.
 

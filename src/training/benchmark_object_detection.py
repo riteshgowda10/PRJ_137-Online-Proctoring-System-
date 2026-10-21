@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Object Detection Environmental Robustness & Threshold Benchmark
+PRJ 137 Online Proctoring System - Object Detection Environmental Robustness & Threshold Benchmark
 ========================================================================================
 Benchmarks YOLOv8n object detection under:
 1. Standard lighting

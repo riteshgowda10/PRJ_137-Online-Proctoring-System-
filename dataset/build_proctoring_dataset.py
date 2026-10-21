@@ -1,5 +1,5 @@
 """
-ExamGuard AI - Proctoring Dataset Builder
+PRJ 137 Online Proctoring System - Proctoring Dataset Builder
 Generates verified, calibrated exam room scenarios with exact bounding-box labels for:
 0: person
 1: cell_phone

@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Object Detection Training Pipeline
+PRJ 137 Online Proctoring System - Object Detection Training Pipeline
 Fine-tunes YOLOv8n detector on proctoring-specific classes (person, cell_phone, laptop, book, earphone).
 Ensures full reproducibility, dataset verification, hyperparameter logging, and model export.
 """
@@ -25,7 +25,7 @@ os.makedirs(MODELS_DIR, exist_ok=True)
 
 def train_object_detector(config_path=CONFIG_PATH, epochs_override=None):
     print("=" * 70)
-    print("EXAMGUARD AI — OBJECT DETECTOR TRAINING PIPELINE")
+    print("PRJ 137 ONLINE PROCTORING SYSTEM — OBJECT DETECTOR TRAINING PIPELINE")
     print("=" * 70)
     
     # 1. Dataset Verification Pre-flight Check
@@ -107,7 +107,7 @@ def train_object_detector(config_path=CONFIG_PATH, epochs_override=None):
             
     # Record metadata
     meta = {
-        'model_name': 'ExamGuard-YOLOv8n-Proctoring',
+        'model_name': 'PRJ 137 Online Proctoring System-YOLOv8n-Proctoring',
         'training_date': datetime.now().isoformat(),
         'base_weights': base_model_path,
         'epochs': epochs,

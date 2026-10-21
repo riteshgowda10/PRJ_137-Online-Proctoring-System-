@@ -5,7 +5,7 @@ device: cpu
 epochs: 3
 image_size: 640
 learning_rate: 0.005
-model_name: ExamGuard-YOLOv8n-Proctoring
+model_name: PRJ 137 Online Proctoring System-YOLOv8n-Proctoring
 optimizer: SGD
 torch_version: !!python/object/new:torch.torch_version.TorchVersion
 - 2.13.0+cpu

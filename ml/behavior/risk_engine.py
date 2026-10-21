@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Configurable Event & Risk Scoring Engine
+PRJ 137 Online Proctoring System - Configurable Event & Risk Scoring Engine
 Calculates the Proctoring Risk Indicator based on configurable event weights.
 Outputs explainable event scores and risk levels (LOW, MODERATE, HIGH, CRITICAL).
 """

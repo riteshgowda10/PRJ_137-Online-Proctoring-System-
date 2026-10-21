@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Unified Face Detector
+PRJ 137 Online Proctoring System - Unified Face Detector
 Performs single-pass detection of primary and secondary faces using PyTorch MTCNN.
 Avoids redundant inference passes.
 """

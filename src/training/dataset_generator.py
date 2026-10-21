@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Telemetry & Synthetic Dataset Generator
+PRJ 137 Online Proctoring System - Telemetry & Synthetic Dataset Generator
 Generates realistic training and validation datasets for the 3 Machine Learning models:
 1. Multi-Modal Malpractice Risk Classification Dataset
 2. Head Pose & Gaze Deviation Classification Dataset

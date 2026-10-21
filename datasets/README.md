@@ -1,4 +1,4 @@
-# ExamGuard AI — Proctoring Dataset Specification
+# PRJ 137 Online Proctoring System — Proctoring Dataset Specification
 
 ## 1. Dataset Overview
 This directory layout defines the standardized computer vision dataset format for training and fine-tuning YOLO-family object detectors on examination workspace environments.

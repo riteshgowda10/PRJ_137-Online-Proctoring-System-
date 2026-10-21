@@ -1,4 +1,4 @@
-# EXAMGUARD AI — MODEL LIMITATIONS, EDGE CASES & FAIRNESS ANALYSIS
+# PRJ 137 ONLINE PROCTORING SYSTEM — MODEL LIMITATIONS, EDGE CASES & FAIRNESS ANALYSIS
 
 ## 1. Environmental & Visual Edge Cases
 
@@ -22,4 +22,4 @@
 
 ## 2. Demographic & Skin-Tone Considerations
 - Pre-trained facial representation networks (FaceNet VGGFace2) have known accuracy variances across extreme lighting and diverse skin tones.
-- ExamGuard AI explicitly avoids automated failure or expulsion. All ML predictions serve solely as **configurable risk indicators** and **evidence timestamps** for human proctor review. No student is disqualified without manual administrative audit.
+- PRJ 137 Online Proctoring System explicitly avoids automated failure or expulsion. All ML predictions serve solely as **configurable risk indicators** and **evidence timestamps** for human proctor review. No student is disqualified without manual administrative audit.

@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Object Detection Prediction & Visualization
+PRJ 137 Online Proctoring System - Object Detection Prediction & Visualization
 Runs inference on images or test datasets, renders bounding boxes, class labels, and confidence tags.
 """
 

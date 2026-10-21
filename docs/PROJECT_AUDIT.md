@@ -1,6 +1,6 @@
-# EXAMGUARD AI — PHASE 0: COMPLETE REPOSITORY AUDIT
+# PRJ 137 ONLINE PROCTORING SYSTEM — PHASE 0: COMPLETE REPOSITORY AUDIT
 
-**System Name**: EXAMGUARD AI (AI-Based Online Examination and Intelligent Proctoring Platform)  
+**System Name**: PRJ 137 ONLINE PROCTORING SYSTEM (AI-Based Online Examination and Intelligent Proctoring Platform)  
 **Project Path**: `C:\Users\roope\.gemini\antigravity\scratch\online-exam-proctor`  
 **Audit Date**: September 2026  
 **Auditor**: Lead System Architect & Senior Engineering Team  
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-This document presents a comprehensive, non-destructive audit of the existing codebase. The platform is currently configured as a Flask-based AI proctoring prototype (**PRJ 137 / ExamGuard**). All working modules—including 3D Head Pose tracking, PyTorch MTCNN face detection, YOLOv8n object detection, MediaPipe FaceMesh eye/mouth tracking, Web Audio API mic monitoring, Flask video streaming, anti-screenshot keyboard interception, dynamic candidate risk scoring, and HTML/PDF report generation—have been inspected, validated, and classified.
+This document presents a comprehensive, non-destructive audit of the existing codebase. The platform is currently configured as a Flask-based AI proctoring prototype (**PRJ 137 / PRJ 137 Online Proctoring System**). All working modules—including 3D Head Pose tracking, PyTorch MTCNN face detection, YOLOv8n object detection, MediaPipe FaceMesh eye/mouth tracking, Web Audio API mic monitoring, Flask video streaming, anti-screenshot keyboard interception, dynamic candidate risk scoring, and HTML/PDF report generation—have been inspected, validated, and classified.
 
 ---
 
@@ -19,7 +19,7 @@ Each file in the repository has been evaluated against the architecture specific
 - **[KEEP]**: Functional, stable core module. Retain as-is or extend cleanly.
 - **[MODIFY]**: Existing component requiring refactoring, decoupling, or security enhancement.
 - **[MERGE]**: Component to be combined with standard registries or models.
-- **[NEW]**: Component introduced to fulfill EXAMGUARD AI specification requirements.
+- **[NEW]**: Component introduced to fulfill PRJ 137 ONLINE PROCTORING SYSTEM specification requirements.
 
 | Relative Path | Classification | Purpose & Reuse Strategy |
 | :--- | :---: | :--- |

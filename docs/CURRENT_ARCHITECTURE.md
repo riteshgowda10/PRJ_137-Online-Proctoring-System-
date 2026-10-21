@@ -1,6 +1,6 @@
-# EXAMGUARD AI — CURRENT ARCHITECTURE SPECIFICATION
+# PRJ 137 ONLINE PROCTORING SYSTEM — CURRENT ARCHITECTURE SPECIFICATION
 
-This document outlines the current system architecture, data pipelines, event processing flows, state machines, and risk calculation formulas of **EXAMGUARD AI**.
+This document outlines the current system architecture, data pipelines, event processing flows, state machines, and risk calculation formulas of **PRJ 137 ONLINE PROCTORING SYSTEM**.
 
 ---
 
@@ -8,7 +8,7 @@ This document outlines the current system architecture, data pipelines, event pr
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                          EXAMGUARD AI SYSTEM                                │
+│                          PRJ 137 ONLINE PROCTORING SYSTEM SYSTEM                                │
 └─────────────────────────────────────────────────────────────────────────────┘
                                        │
             ┌──────────────────────────┴──────────────────────────┐
@@ -79,7 +79,7 @@ Every candidate examination session transitions strictly through the following s
 
 ## 3. Risk Calculation Engine Formula
 
-EXAMGUARD AI calculates a transparent multi-signal Malpractice Risk Score ($S \in [0, 99]$) and Candidate Integrity Index ($I = \max(0, 100 - S)$):
+PRJ 137 ONLINE PROCTORING SYSTEM calculates a transparent multi-signal Malpractice Risk Score ($S \in [0, 99]$) and Candidate Integrity Index ($I = \max(0, 100 - S)$):
 
 $$S = S_{\text{base}} + \sum w_i \cdot \text{signal}_i$$
 

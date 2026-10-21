@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Core SQLite Database & Security Manager
+PRJ 137 Online Proctoring System - Core SQLite Database & Security Manager
 Handles structured persistence, user authentication, exam sessions, answers, and immutable audit logs.
 """
 
@@ -156,7 +156,7 @@ class DatabaseManager:
                 'STUDENT_001',
                 'STUDENT_001',
                 'John Doe',
-                'student@examguard.ai',
+                'student@prj137.ai',
                 'CANDIDATE',
                 generate_password_hash('123456'),
                 'CS 137 - Algorithmic Logic'
@@ -165,7 +165,7 @@ class DatabaseManager:
                 'PROCTOR_001',
                 'proctor1',
                 'Dr. Sarah Jenkins',
-                's.jenkins@examguard.ai',
+                's.jenkins@prj137.ai',
                 'PROCTOR',
                 generate_password_hash('proctor123'),
                 'CS 137 - Algorithmic Logic'
@@ -174,7 +174,7 @@ class DatabaseManager:
                 'ADMIN_MASTER',
                 'admin',
                 'System Administrator',
-                'admin@examguard.ai',
+                'admin@prj137.ai',
                 'ADMIN',
                 generate_password_hash('admin123'),
                 'System Administration'
@@ -183,7 +183,7 @@ class DatabaseManager:
                 'ADMIN_07',
                 'admin 07',
                 'Admin 07',
-                'admin07@examguard.ai',
+                'admin07@prj137.ai',
                 'ADMIN',
                 generate_password_hash('123456'),
                 'System Administration'
@@ -192,7 +192,7 @@ class DatabaseManager:
                 'ADMIN_07_ALT',
                 'admin07',
                 'Admin 07',
-                'admin_07@examguard.ai',
+                'admin_07@prj137.ai',
                 'ADMIN',
                 generate_password_hash('123456'),
                 'System Administration'
@@ -307,7 +307,7 @@ class DatabaseManager:
 
     def register_candidate(self, candidate_id, name, course, password, email=None):
         """Registers a new candidate with hashed password."""
-        email = email or f"{candidate_id.lower()}@examguard.ai"
+        email = email or f"{candidate_id.lower()}@prj137.ai"
         hashed = generate_password_hash(password)
         with self.get_connection() as conn:
             cursor = conn.cursor()
@@ -341,7 +341,7 @@ class DatabaseManager:
 
     def create_user(self, user_id, full_name, role, password, email=None, course=None):
         """Admin creates a new user."""
-        email = email or f"{user_id.lower()}@examguard.ai"
+        email = email or f"{user_id.lower()}@prj137.ai"
         course = course or "General Evaluation"
         hashed = generate_password_hash(password)
         with self.get_connection() as conn:

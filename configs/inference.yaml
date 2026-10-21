@@ -1,4 +1,4 @@
-# ExamGuard AI (PRJ 137) - Real-Time Inference Configuration
+# PRJ 137 Online Proctoring System - Real-Time Inference Configuration
 
 device:
   preferred: "cpu" # "cuda" or "cpu"

@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Unified Real-Time Inference Pipeline
+PRJ 137 Online Proctoring System - Unified Real-Time Inference Pipeline
 Orchestrates parallel vision modules, temporal behavior debouncing, and risk indicator scoring.
 """
 

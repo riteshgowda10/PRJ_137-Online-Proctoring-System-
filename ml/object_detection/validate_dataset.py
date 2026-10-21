@@ -1,5 +1,5 @@
 """
-ExamGuard AI - Dataset Quality Assurance & Validator
+PRJ 137 Online Proctoring System - Dataset Quality Assurance & Validator
 Validates image files, detects corruptions, checks label syntax, and computes class distributions.
 """
 
@@ -77,7 +77,7 @@ def validate_split(dataset_dir, split_name, num_classes=5):
 def run_dataset_validation(dataset_dir="dataset"):
     class_names = ['person', 'cell_phone', 'laptop', 'book', 'earphone']
     print("=" * 65)
-    print("EXAMGUARD AI — OBJECT DETECTION DATASET VALIDATION REPORT")
+    print("PRJ 137 ONLINE PROCTORING SYSTEM — OBJECT DETECTION DATASET VALIDATION REPORT")
     print("=" * 65)
     
     all_valid = True

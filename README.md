@@ -44,7 +44,7 @@ An enterprise-grade, privacy-aware **AI-Based Online Proctoring System** enginee
 ---
 
 ## Overview
-Online examinations require rigorous academic integrity without invasive, opaque surveillance. ExamGuard AI addresses this with an explainable multi-signal vision pipeline that never issues automated disqualifications. Instead, the system computes an auditable **Candidate Integrity Index** ($0 - 100$) and generates structured temporal evidence logs for human proctor review.
+Online examinations require rigorous academic integrity without invasive, opaque surveillance. PRJ 137 Online Proctoring System addresses this with an explainable multi-signal vision pipeline that never issues automated disqualifications. Instead, the system computes an auditable **Candidate Integrity Index** ($0 - 100$) and generates structured temporal evidence logs for human proctor review.
 
 ---
 

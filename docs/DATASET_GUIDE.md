@@ -1,7 +1,7 @@
-# EXAMGUARD AI — COMPREHENSIVE DATASET GUIDE
+# PRJ 137 ONLINE PROCTORING SYSTEM — COMPREHENSIVE DATASET GUIDE
 
 ## 1. Overview & Privacy Principles
-ExamGuard AI operates in academic and high-stakes examination environments. Training datasets must adhere strictly to academic integrity guidelines, ethical biometric handling, and data privacy regulations (GDPR / FERPA).
+PRJ 137 Online Proctoring System operates in academic and high-stakes examination environments. Training datasets must adhere strictly to academic integrity guidelines, ethical biometric handling, and data privacy regulations (GDPR / FERPA).
 
 ## 2. Required Classes & Visual Attributes
 | Class ID | Label | Key Visual Characteristics | Hard Examples |

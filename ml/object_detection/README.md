@@ -1,4 +1,4 @@
-# ExamGuard AI — Object Detection Module
+# PRJ 137 Online Proctoring System — Object Detection Module
 
 ## 1. Overview
 The object detection module provides high-speed, multi-class visual object detection specifically tuned for online examination environments. Built upon Ultralytics YOLOv8, it detects candidates, electronic devices, unauthorized individuals, and prohibited study materials.

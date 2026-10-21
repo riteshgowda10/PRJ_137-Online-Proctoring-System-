@@ -887,10 +887,10 @@ admin_audit_logs = [
         'admin_id': 'ADMIN_MASTER',
         'action': 'SYSTEM_INITIALIZE',
         'target_type': 'PLATFORM',
-        'target_id': 'EXAMGUARD_AI',
+        'target_id': 'PRJ_137_ONLINE_PROCTORING_SYSTEM',
         'old_value': None,
         'new_value': 'ONLINE',
-        'reason': 'ExamGuard AI Control Center Engine Startup',
+        'reason': 'PRJ 137 Online Proctoring System Control Center Engine Startup',
         'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
 ]

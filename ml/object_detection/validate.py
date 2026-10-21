@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Object Detection Validation & Evaluation Engine
+PRJ 137 Online Proctoring System - Object Detection Validation & Evaluation Engine
 Executes official YOLO validation, computes real benchmark metrics (Precision, Recall, F1, mAP@0.5, mAP@0.5:0.95, per-class metrics, latency, FPS)
 Exports authentic results to evaluation/object_detection/metrics.json and metrics.csv
 """
@@ -24,7 +24,7 @@ def run_evaluation(weights_path=None):
         weights_path = best_pt if os.path.exists(best_pt) else os.path.join(BASE_DIR, 'models', 'yolov8n.pt')
         
     print("=" * 70)
-    print("EXAMGUARD AI — OBJECT DETECTION VALIDATION & BENCHMARK")
+    print("PRJ 137 ONLINE PROCTORING SYSTEM — OBJECT DETECTION VALIDATION & BENCHMARK")
     print("=" * 70)
     print(f"Loading Model Weights: {weights_path}")
     

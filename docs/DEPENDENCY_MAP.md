@@ -1,6 +1,6 @@
-# EXAMGUARD AI — DEPENDENCY & ENVIRONMENT MAP
+# PRJ 137 ONLINE PROCTORING SYSTEM — DEPENDENCY & ENVIRONMENT MAP
 
-This document maps all core Python dependencies, system libraries, optional modules, and platform compatibility fallbacks for **EXAMGUARD AI**.
+This document maps all core Python dependencies, system libraries, optional modules, and platform compatibility fallbacks for **PRJ 137 ONLINE PROCTORING SYSTEM**.
 
 ---
 

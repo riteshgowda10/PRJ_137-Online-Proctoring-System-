@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Face Representation & Identity Verification Module
+PRJ 137 Online Proctoring System - Face Representation & Identity Verification Module
 Uses pre-trained InceptionResnetV1 (FaceNet VGGFace2) to extract 512-D L2-normalized embeddings.
 Compares exam-time candidate embeddings against enrolled identity using Cosine Similarity.
 """

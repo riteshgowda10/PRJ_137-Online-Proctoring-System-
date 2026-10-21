@@ -1,12 +1,12 @@
-# EXAMGUARD AI — OFFICIAL MODEL REGISTRY
+# PRJ 137 ONLINE PROCTORING SYSTEM — OFFICIAL MODEL REGISTRY
 
 **Last Updated**: 2026-09-24  
-**Project**: PRJ 137 ExamGuard AI Proctoring System  
+**Project**: PRJ 137 PRJ 137 Online Proctoring System Proctoring System  
 
 ---
 
 ### Model 1: Proctoring Object Detector
-* **Model Name**: `ExamGuard-YOLOv8n-Proctoring`
+* **Model Name**: `PRJ 137 Online Proctoring System-YOLOv8n-Proctoring`
 * **Version**: `2.0.0`
 * **Framework**: Ultralytics YOLOv8 / PyTorch 2.13
 * **File Location**: `models/object_detection/best.pt` (and `models/yolov8n.pt`)
@@ -44,7 +44,7 @@
 ---
 
 ### Model 4: Multi-Modal Malpractice Risk Classifier
-* **Model Name**: `ExamGuard-Malpractice-RF`
+* **Model Name**: `PRJ 137 Online Proctoring System-Malpractice-RF`
 * **Version**: `1.2.0`
 * **Framework**: Scikit-Learn 1.9.0 (`RandomForestClassifier`, 150 trees)
 * **File Location**: `models/malpractice_risk_model.pkl`
@@ -57,7 +57,7 @@
 ---
 
 ### Model 5: Head Pose & Gaze Deviation Classifier
-* **Model Name**: `ExamGuard-PoseGaze-GB`
+* **Model Name**: `PRJ 137 Online Proctoring System-PoseGaze-GB`
 * **Version**: `1.1.0`
 * **Framework**: Scikit-Learn (`HistGradientBoostingClassifier`)
 * **File Location**: `models/head_pose_gaze_model.pkl`
@@ -70,7 +70,7 @@
 ---
 
 ### Model 6: Candidate Behavioral Anomaly Detector
-* **Model Name**: `ExamGuard-Anomaly-IForest`
+* **Model Name**: `PRJ 137 Online Proctoring System-Anomaly-IForest`
 * **Version**: `1.0.0`
 * **Framework**: Scikit-Learn (`IsolationForest`, 150 estimators, RobustScaler)
 * **File Location**: `models/candidate_anomaly_detector.pkl`

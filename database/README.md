@@ -1,7 +1,7 @@
-# ExamGuard AI — Database Specification & Setup
+# PRJ 137 Online Proctoring System — Database Specification & Setup
 
 ## 1. Overview
-ExamGuard AI uses a lightweight, transactional relational database schema to store candidate registrations, biometric face embeddings, exam session metrics, time-series telemetry logs, and proctoring audit trails.
+PRJ 137 Online Proctoring System uses a lightweight, transactional relational database schema to store candidate registrations, biometric face embeddings, exam session metrics, time-series telemetry logs, and proctoring audit trails.
 
 ## 2. Default Engine
 - **Development / Standalone**: SQLite3 (`database/proctoring.db`)

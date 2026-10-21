@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - 3D Head Pose Estimation Engine
+PRJ 137 Online Proctoring System - 3D Head Pose Estimation Engine
 Calculates 3D Euler angles (Yaw, Pitch, Roll) using 2D-to-3D facial landmark correspondence via OpenCV solvePnP.
 Includes temporal moving average smoothing to prevent single-frame false alarms.
 """

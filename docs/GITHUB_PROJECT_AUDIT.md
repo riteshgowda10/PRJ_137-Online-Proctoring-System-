@@ -1,4 +1,4 @@
-# EXAMGUARD AI — GITHUB PRE-UPLOAD PROJECT AUDIT
+# PRJ 137 ONLINE PROCTORING SYSTEM — GITHUB PRE-UPLOAD PROJECT AUDIT
 
 **Audit Date**: 2026-09-24  
 **Target Repository**: `https://github.com/riteshgowda10`  

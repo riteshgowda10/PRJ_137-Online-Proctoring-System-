@@ -1,4 +1,4 @@
-# ExamGuard AI — Model Weights Directory
+# PRJ 137 Online Proctoring System — Model Weights Directory
 
 This directory stores trained and fine-tuned machine learning checkpoints, vision weights, and scikit-learn ensemble pipelines used by the proctoring engine.
 

@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Malpractice Risk Classifier Training Pipeline v3.0
+PRJ 137 Online Proctoring System - Malpractice Risk Classifier Training Pipeline v3.0
 =============================================================================
 Fixes the LabelEncoder alphabetical mapping inversion bug:
 Explicitly maps:

@@ -1,5 +1,5 @@
 """
-ExamGuard AI (PRJ 137) - Normalized Eye-Gaze Estimation Engine
+PRJ 137 Online Proctoring System - Normalized Eye-Gaze Estimation Engine
 Computes Eye Aspect Ratio (EAR) and inter-pupillary normalized horizontal/vertical gaze vectors.
 Employs temporal moving-average smoothing to accommodate natural candidate saccades and blinks.
 """
