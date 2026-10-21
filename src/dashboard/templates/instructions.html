@@ -269,6 +269,18 @@
                                 <button onclick="enableVirtualCamera()" class="w-full mt-1 py-1.5 bg-gradient-to-r from-purple-900 to-indigo-900 hover:from-purple-800 hover:to-indigo-800 text-purple-200 border border-purple-500/40 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
                                     <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Use Virtual / Simulation Camera Mode
                                 </button>
+                                <!-- Quick fix links -->
+                                <div class="flex gap-1.5 mt-1">
+                                    <a href="chrome://settings/content/camera" target="_blank"
+                                       onclick="window.open('chrome://settings/content/camera'); return false;"
+                                       class="flex-1 py-1 text-center bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 rounded text-[10px] font-semibold transition">
+                                        <i class="fa-brands fa-chrome text-[9px]"></i> Chrome Camera Settings
+                                    </a>
+                                    <button onclick="runCamDiagnostic()"
+                                       class="flex-1 py-1 bg-slate-900 hover:bg-slate-800 border border-amber-700/40 text-amber-300 rounded text-[10px] font-semibold transition">
+                                        <i class="fa-solid fa-stethoscope text-[9px]"></i> Run Diagnostic
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="flex gap-2">
@@ -447,74 +459,188 @@
         }
 
         async function testCamera() {
-            const status = document.getElementById('cam-status');
-            const camBox = document.getElementById('cam-preview-box');
-            const video = document.getElementById('cam-video');
-            const canvas = document.getElementById('cam-canvas');
-            const btn = document.getElementById('btn-test-cam');
-            const errBox = document.getElementById('cam-error-box');
-            const errMsg = document.getElementById('cam-error-msg');
+            const status   = document.getElementById('cam-status');
+            const camBox   = document.getElementById('cam-preview-box');
+            const video    = document.getElementById('cam-video');
+            const canvas   = document.getElementById('cam-canvas');
+            const btn      = document.getElementById('btn-test-cam');
+            const errBox   = document.getElementById('cam-error-box');
+            const errMsg   = document.getElementById('cam-error-msg');
             const previewTag = document.getElementById('cam-preview-tag');
 
+            // Reset state
             status.textContent = "Checking...";
             status.className = "text-[10px] px-2 py-0.5 rounded-full font-bold status-badge-checking";
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Initializing Camera...`;
             errBox.classList.add('hidden');
+            checksState.camera = false;
 
-            // Multi-tier WebRTC constraint fallback
+            // ── Step 1: Check browser API availability ──────────────────────────
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                _camFailed(
+                    errMsg, errBox, status, btn,
+                    "Browser Not Supported: Your browser does not support WebRTC camera access. " +
+                    "Please use Google Chrome 90+, Microsoft Edge 90+, or Firefox 90+. " +
+                    "Make sure you are NOT using Internet Explorer or an old browser."
+                );
+                updateProgress();
+                return;
+            }
+
+            // ── Step 2: Enumerate devices first (gives better error context) ────
+            let hasVideoDevice = false;
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                hasVideoDevice = devices.some(d => d.kind === 'videoinput');
+            } catch(_) { /* enumerateDevices can fail without permission — continue anyway */ }
+
+            // ── Step 3: Multi-tier constraint fallback ───────────────────────────
             let stream = null;
+            let lastErr = null;
+
             const constraintTiers = [
-                { video: { width: { ideal: 640 }, height: { ideal: 480 } } },
-                { video: true },
-                { video: { facingMode: 'user' } }
+                { video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' } },
+                { video: { width: { ideal: 640 },  height: { ideal: 480 } } },
+                { video: true }
             ];
 
-            let lastErr = null;
             for (const c of constraintTiers) {
                 try {
                     stream = await navigator.mediaDevices.getUserMedia(c);
                     if (stream) break;
                 } catch(e) {
                     lastErr = e;
+                    stream = null;
                 }
             }
 
-            if (stream) {
+            // ── Step 4: Handle success ───────────────────────────────────────────
+            if (stream && stream.getVideoTracks().length > 0) {
+                // Stop any old virtual animation
                 if (virtualCamAnim) { cancelAnimationFrame(virtualCamAnim); virtualCamAnim = null; }
+
+                // Stop any previously held stream
+                if (video.srcObject) {
+                    video.srcObject.getTracks().forEach(t => t.stop());
+                }
+
                 canvas.classList.add('hidden');
                 video.classList.remove('hidden');
                 video.srcObject = stream;
                 camBox.classList.remove('hidden');
-                previewTag.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-pulse"></span> LIVE WEBCAM ACTIVE`;
 
-                status.textContent = "Passed ✅";
-                status.className = "text-[10px] px-2 py-0.5 rounded-full font-bold status-badge-passed";
+                // Wait for actual video frame to confirm stream is alive
+                await new Promise((resolve) => {
+                    const timeout = setTimeout(resolve, 3000); // fallback after 3s
+                    video.onloadedmetadata = () => { clearTimeout(timeout); resolve(); };
+                });
+
+                previewTag.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-pulse"></span> LIVE WEBCAM ACTIVE`;
+                status.textContent  = "Passed ✅";
+                status.className    = "text-[10px] px-2 py-0.5 rounded-full font-bold status-badge-passed";
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> Camera Verified`;
                 btn.className = "flex-1 py-2 bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5";
                 checksState.camera = true;
+
             } else {
-                status.textContent = "Failed ❌";
-                status.className = "text-[10px] px-2 py-0.5 rounded-full font-bold status-badge-failed";
-                
-                let explanation = "Camera access denied by browser or system policy.";
-                if (lastErr && (lastErr.name === 'NotAllowedError' || lastErr.name === 'PermissionDeniedError')) {
-                    explanation = "Permission Denied: Camera access was blocked by the browser. Follow the steps below or enable Simulation Camera.";
-                } else if (lastErr && (lastErr.name === 'NotFoundError' || lastErr.name === 'DevicesNotFoundError')) {
-                    explanation = "Hardware Not Found: No physical webcam device detected on this computer. You can use Simulation Camera mode below.";
-                } else if (lastErr && (lastErr.name === 'NotReadableError' || lastErr.name === 'TrackStartError')) {
-                    explanation = "Camera In Use: Your camera is locked by another application. Close ALL other background apps (Zoom, Teams, Skype, OBS, Discord, Snap Camera, etc.) — but keep Antigravity open, it hosts your exam server. Then click Retry.";
+                // ── Step 5: Detailed failure diagnosis ───────────────────────────
+                let explanation = "Camera access failed. Please check the steps below.";
+
+                if (lastErr) {
+                    const n = lastErr.name;
+                    if (n === 'NotAllowedError' || n === 'PermissionDeniedError') {
+                        explanation = "⛔ Permission Denied: You clicked 'Block' or camera access was denied by Windows policy. "
+                            + "Click the 🔒 lock icon in your browser address bar → set Camera to Allow → then Retry. "
+                            + "Also check: Windows Settings → Privacy → Camera → enable 'Allow apps to access your camera'.";
+                    } else if (n === 'NotFoundError' || n === 'DevicesNotFoundError') {
+                        explanation = "📷 No Camera Found: " + (hasVideoDevice
+                            ? "A camera was detected but could not be opened. It may be disabled in Device Manager."
+                            : "No webcam or camera device was detected on this computer.") 
+                            + " You can use Simulation Camera mode below to continue.";
+                    } else if (n === 'NotReadableError' || n === 'TrackStartError') {
+                        explanation = "🔒 Camera In Use: Your camera is locked by another application. "
+                            + "Close ALL other background apps (Zoom, Teams, Skype, OBS, Discord, Snap Camera, Google Meet) "
+                            + "— but keep Antigravity open, it hosts your exam server. Then click Retry.";
+                    } else if (n === 'OverconstrainedError' || n === 'ConstraintNotSatisfiedError') {
+                        explanation = "⚙️ Camera Constraint Error: Your camera does not support the requested resolution. "
+                            + "This usually resolves automatically. Please click Retry.";
+                    } else if (n === 'SecurityError') {
+                        explanation = "🔐 Security Block: Camera access is blocked by browser security policy. "
+                            + "Make sure you are accessing this page via http://127.0.0.1:5000 (not a file:// URL). "
+                            + "In Chrome, go to chrome://flags → search 'Insecure origins' → add http://127.0.0.1:5000.";
+                    } else {
+                        explanation = `Camera Error (${n}): ${lastErr.message || 'Unknown error'}. `
+                            + "Please refresh the page and try again, or use Simulation Camera mode.";
+                    }
                 }
 
-                errMsg.textContent = explanation;
-                errBox.classList.remove('hidden');
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Retry WebRTC Camera`;
-                btn.className = "flex-1 py-2 bg-rose-950/60 border border-rose-500/40 text-rose-300 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5";
-                checksState.camera = false;
+                _camFailed(errMsg, errBox, status, btn, explanation);
             }
             updateProgress();
+        }
+
+        function _camFailed(errMsg, errBox, status, btn, explanation) {
+            errMsg.textContent = explanation;
+            errBox.classList.remove('hidden');
+            status.textContent = "Failed ❌";
+            status.className   = "text-[10px] px-2 py-0.5 rounded-full font-bold status-badge-failed";
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Retry Camera`;
+            btn.className = "flex-1 py-2 bg-rose-950/60 border border-rose-500/40 text-rose-300 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5";
+        }
+
+        async function runCamDiagnostic() {
+            const errMsg = document.getElementById('cam-error-msg');
+            errMsg.textContent = "🔍 Running diagnostic...";
+            let report = [];
+
+            // Check 1: mediaDevices API
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                report.push("❌ WebRTC API not available — use Chrome/Edge 90+");
+            } else {
+                report.push("✅ WebRTC API available");
+            }
+
+            // Check 2: Enumerate devices
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const cams = devices.filter(d => d.kind === 'videoinput');
+                if (cams.length === 0) {
+                    report.push("❌ No camera hardware found on this device");
+                } else {
+                    report.push(`✅ Camera hardware found: ${cams.length} device(s)`);
+                    cams.forEach((c, i) => report.push(`   [${i+1}] ${c.label || 'Camera ' + (i+1)}`));
+                }
+            } catch(e) {
+                report.push("⚠️ Could not enumerate devices: " + e.message);
+            }
+
+            // Check 3: Permission status (if available)
+            if (navigator.permissions) {
+                try {
+                    const perm = await navigator.permissions.query({ name: 'camera' });
+                    const icons = { granted: '✅', denied: '❌', prompt: '⏳' };
+                    report.push(`${icons[perm.state] || '⚠️'} Camera permission state: ${perm.state.toUpperCase()}`);
+                    if (perm.state === 'denied') {
+                        report.push("   → Click the 🔒 lock icon in the URL bar → set Camera to Allow");
+                    }
+                } catch(e) {
+                    report.push("⚠️ Permission query not supported in this browser");
+                }
+            }
+
+            // Check 4: Page origin
+            const origin = location.protocol + '//' + location.host;
+            if (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+                report.push(`✅ Secure origin: ${origin}`);
+            } else {
+                report.push(`❌ Insecure origin: ${origin} — camera may be blocked. Access via http://127.0.0.1:5000`);
+            }
+
+            errMsg.textContent = report.join('\n');
+            errMsg.style.whiteSpace = 'pre-line';
         }
 
         function enableVirtualCamera() {

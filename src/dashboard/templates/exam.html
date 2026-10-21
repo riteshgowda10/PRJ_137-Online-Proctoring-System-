@@ -69,10 +69,10 @@
                 </div>
 
                 <!-- Synchronized Timer -->
-                <div class="bg-slate-900/90 border border-amber-500/30 px-3.5 py-1 rounded-xl flex items-center gap-2 text-xs">
-                    <i class="fa-solid fa-stopwatch text-amber-400 text-xs"></i>
-                    <span class="text-[11px] text-slate-400">Time Left:</span>
-                    <span id="exam-timer" class="font-mono font-bold text-amber-300 text-sm">60:00</span>
+                <div class="bg-slate-900/95 border border-emerald-500/40 px-3.5 py-1.5 rounded-xl flex items-center gap-2.5 text-xs shadow-lg">
+                    <i class="fa-solid fa-stopwatch text-emerald-400 text-sm animate-pulse"></i>
+                    <span class="text-[11px] text-slate-300 font-medium">Time Left:</span>
+                    <span id="exam-timer" class="font-mono font-black text-emerald-300 text-base tracking-wider">60:00</span>
                 </div>
 
                 <!-- Fullscreen Toggle -->
@@ -427,9 +427,10 @@
         let questions = [];
         let currentIdx = 0;
         let questionStates = {};
-        let timeRemainingSeconds = 3600;
+        let timeRemainingSeconds = 3600; // Guaranteed 60 minutes default
         let timerInterval = null;
         let saveDebounceTimer = null;
+        setTimeout(formatTimerDisplay, 0);
 
         let tabSwitchCount = 0;
         let copyBlockCount = 0;
@@ -462,9 +463,12 @@
                         document.getElementById('student-display-name').textContent = sData.candidate_name;
                         document.getElementById('student-display-id').textContent = sData.candidate_id;
                     }
-                    if (sData.time_remaining_seconds !== undefined) {
-                        timeRemainingSeconds = sData.time_remaining_seconds;
+                    if (sData.time_remaining_seconds !== undefined && sData.time_remaining_seconds > 0) {
+                        timeRemainingSeconds = parseInt(sData.time_remaining_seconds, 10);
+                    } else {
+                        timeRemainingSeconds = 3600; // Guarantee 60 minutes
                     }
+                    formatTimerDisplay();
 
                     // Restore saved answers
                     const saved = sData.saved_answers || {};
@@ -720,9 +724,14 @@
             document.getElementById('answered-summary-tag').textContent = `${answeredCount} / ${questions.length} Answered`;
         }
 
-        // Timer Implementation
+        // Timer Implementation (Guaranteed 60 Minutes Default)
         function startTimer() {
             clearInterval(timerInterval);
+            if (!timeRemainingSeconds || timeRemainingSeconds <= 0) {
+                timeRemainingSeconds = 3600;
+            }
+            formatTimerDisplay();
+
             timerInterval = setInterval(() => {
                 if (timeRemainingSeconds > 0) {
                     timeRemainingSeconds--;
@@ -733,15 +742,26 @@
                     executeFinalSubmission();
                 }
             }, 1000);
-            formatTimerDisplay();
         }
 
         function formatTimerDisplay() {
+            if (!timeRemainingSeconds || timeRemainingSeconds <= 0) {
+                timeRemainingSeconds = 3600;
+            }
             const mins = Math.floor(timeRemainingSeconds / 60);
             const secs = timeRemainingSeconds % 60;
             const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
             const el = document.getElementById('exam-timer');
-            if (el) el.textContent = str;
+            if (el) {
+                el.textContent = str;
+                if (timeRemainingSeconds <= 300) {
+                    el.className = "font-mono font-black text-rose-400 text-base tracking-wider animate-pulse";
+                } else if (timeRemainingSeconds <= 900) {
+                    el.className = "font-mono font-black text-amber-400 text-base tracking-wider";
+                } else {
+                    el.className = "font-mono font-black text-emerald-300 text-base tracking-wider";
+                }
+            }
         }
 
         // Fullscreen Toggle

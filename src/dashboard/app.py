@@ -45,6 +45,20 @@ app.secret_key = os.environ.get('SECRET_KEY', 'examguard_secure_production_secre
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
+@app.after_request
+def add_media_permission_headers(response):
+    """
+    Allow camera and microphone access on plain HTTP (localhost/LAN).
+    Without these headers Chrome 94+ blocks getUserMedia on non-HTTPS origins.
+    """
+    response.headers['Permissions-Policy'] = (
+        'camera=(*), microphone=(*), display-capture=(*)'
+    )
+    # Allow SharedArrayBuffer & cross-origin isolation if needed later
+    response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
+    # Do NOT set COEP here — it breaks loading third-party resources (CDN fonts/icons)
+    return response
+
 # In-Memory Rate Limiter for Login Protection
 login_attempts = {} # ip -> {'count': int, 'locked_until': float}
 
@@ -595,6 +609,14 @@ def api_login():
     student_info['name'] = user['full_name']
     student_info['course'] = user.get('course', student_info['course'])
 
+    # Ensure candidate has an active 60-minute examination session initialized
+    if user['role'] == 'CANDIDATE':
+        cand_session = db_manager.get_or_create_candidate_session(user['id'], duration_minutes=60)
+        session['session_id'] = cand_session['session_id']
+        proctor_state['session_id'] = cand_session['session_id']
+        proctor_state['session_status'] = 'ACTIVE'
+        proctor_state['active'] = True
+
     db_manager.log_audit('LOGIN_SUCCESS', user['id'], user['role'], details=f"User authenticated into {user['role']} portal", ip_address=client_ip)
     alert_logger.log_alert("AUTH_SUCCESS", f"User {user['id']} logged in as {user['role']}")
 
@@ -634,6 +656,13 @@ def api_register():
     student_info['name'] = s_name
     student_info['id'] = s_id
     student_info['course'] = s_course
+
+    # Initialize guaranteed 60-minute exam session
+    cand_session = db_manager.get_or_create_candidate_session(s_id, duration_minutes=60)
+    session['session_id'] = cand_session['session_id']
+    proctor_state['session_id'] = cand_session['session_id']
+    proctor_state['session_status'] = 'ACTIVE'
+    proctor_state['active'] = True
     
     db_manager.log_audit('REGISTRATION', s_id, 'CANDIDATE', details=f"Registered candidate {s_name} ({s_id})", ip_address=request.remote_addr)
     alert_logger.log_alert("REGISTRATION", f"Registered new candidate {s_name} ({s_id})")
@@ -902,14 +931,25 @@ def api_exam_questions():
 def api_exam_session_state():
     """Restores candidate exam answers, progress, and timer across reloads."""
     candidate_id = session.get('user_id', student_info['id'])
-    session_id = proctor_state.get('session_id', f"EG-2026-09-23-{candidate_id}")
+    
+    # Retrieve or initialize candidate's session with guaranteed 60-minute duration
+    session_data = db_manager.get_or_create_candidate_session(candidate_id, duration_minutes=60)
+    session_id = session_data['session_id']
+    session['session_id'] = session_id
+    proctor_state['session_id'] = session_id
     
     saved_answers = db_manager.get_session_answers(session_id, candidate_id)
-    session_data = db_manager.get_session(session_id)
     
-    time_remaining = 3600
-    if session_data:
-        time_remaining = session_data.get('time_remaining_seconds', 3600)
+    time_remaining = session_data.get('time_remaining_seconds', 3600)
+    if time_remaining is None or time_remaining <= 0 or session_data.get('session_status') == 'COMPLETED':
+        time_remaining = 3600
+        db_manager.update_session_timer(session_id, 3600)
+        db_manager.update_session_status(session_id, 'ACTIVE')
+        session_data['time_remaining_seconds'] = 3600
+        session_data['session_status'] = 'ACTIVE'
+
+    proctor_state['session_status'] = 'ACTIVE'
+    proctor_state['active'] = True
 
     return jsonify({
         'status': 'success',
@@ -917,9 +957,26 @@ def api_exam_session_state():
         'candidate_id': candidate_id,
         'candidate_name': session.get('full_name', student_info['name']),
         'candidate_course': session.get('course', student_info['course']),
+        'total_duration_minutes': 60,
         'time_remaining_seconds': time_remaining,
-        'session_status': proctor_state.get('session_status', 'ACTIVE'),
+        'session_status': 'ACTIVE',
         'saved_answers': saved_answers
+    })
+
+@app.route('/api/exam/reset_timer', methods=['POST'])
+@login_required
+def api_exam_reset_timer():
+    """Resets the candidate's exam timer to 60 minutes (3600 seconds)."""
+    candidate_id = session.get('user_id', student_info['id'])
+    session_id = session.get('session_id') or proctor_state.get('session_id', f"EG-2026-09-23-{candidate_id}")
+    db_manager.update_session_timer(session_id, 3600)
+    db_manager.update_session_status(session_id, 'ACTIVE')
+    proctor_state['session_status'] = 'ACTIVE'
+    proctor_state['active'] = True
+    return jsonify({
+        'status': 'success',
+        'message': 'Timer successfully set to 60 minutes.',
+        'time_remaining_seconds': 3600
     })
 
 @app.route('/api/exam/save_answer', methods=['POST'])
@@ -928,7 +985,7 @@ def api_exam_save_answer():
     """Persists candidate's answer reliably to prevent data loss."""
     data = request.json or {}
     candidate_id = session.get('user_id', student_info['id'])
-    session_id = proctor_state.get('session_id', f"EG-2026-09-23-{candidate_id}")
+    session_id = session.get('session_id') or proctor_state.get('session_id', f"EG-2026-09-23-{candidate_id}")
     
     question_id = data.get('question_id')
     if question_id is None:
@@ -943,7 +1000,7 @@ def api_exam_save_answer():
     
     # Update timer if provided
     time_remaining = data.get('time_remaining_seconds')
-    if time_remaining is not None:
+    if time_remaining is not None and int(time_remaining) > 0:
         db_manager.update_session_timer(session_id, int(time_remaining))
 
     db_manager.save_answer(
@@ -964,7 +1021,7 @@ def api_exam_save_answer():
 def api_exam_submit():
     """Finalizes candidate exam submission, locks answers, and records audit."""
     candidate_id = session.get('user_id', student_info['id'])
-    session_id = proctor_state.get('session_id', f"EG-2026-09-23-{candidate_id}")
+    session_id = session.get('session_id') or proctor_state.get('session_id', f"EG-2026-09-23-{candidate_id}")
     
     proctor_state['session_status'] = 'COMPLETED'
     proctor_state['active'] = False

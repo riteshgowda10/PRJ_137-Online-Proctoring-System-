@@ -451,6 +451,85 @@ class DatabaseManager:
             cursor.execute("UPDATE exam_sessions SET time_remaining_seconds = ? WHERE session_id = ?", (remaining_seconds, session_id))
             conn.commit()
 
+    def get_or_create_candidate_session(self, candidate_id, duration_minutes=60):
+        """
+        Retrieves the candidate's active exam session or initializes a fresh 60-minute session.
+        If the session was completed or expired (time_remaining <= 0), resets it to 60 mins.
+        """
+        target_seconds = duration_minutes * 60
+        with self.get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+            SELECT s.*, u.full_name as candidate_name, u.course as candidate_course 
+            FROM exam_sessions s
+            JOIN users u ON s.candidate_id = u.id
+            WHERE s.candidate_id = ?
+            ORDER BY s.start_time DESC LIMIT 1;
+            """, (candidate_id,))
+            row = cursor.fetchone()
+
+            if row:
+                session_dict = dict(row)
+                rem = session_dict.get('time_remaining_seconds')
+                status = session_dict.get('session_status')
+                # If session elapsed or completed, reset it for a fresh 60-minute examination
+                if rem is None or rem <= 0 or status == 'COMPLETED':
+                    cursor.execute("""
+                    UPDATE exam_sessions 
+                    SET time_remaining_seconds = ?, 
+                        total_duration_minutes = ?, 
+                        session_status = 'ACTIVE',
+                        start_time = CURRENT_TIMESTAMP,
+                        end_time = NULL
+                    WHERE session_id = ?;
+                    """, (target_seconds, duration_minutes, session_dict['session_id']))
+                    conn.commit()
+                    session_dict['time_remaining_seconds'] = target_seconds
+                    session_dict['total_duration_minutes'] = duration_minutes
+                    session_dict['session_status'] = 'ACTIVE'
+                    session_dict['end_time'] = None
+                return session_dict
+
+            # Create new session if none exists
+            session_id = f"EG-{datetime.now().strftime('%Y%m%d')}-{candidate_id}"
+            cursor.execute("""
+            INSERT OR REPLACE INTO exam_sessions (session_id, candidate_id, exam_title, total_duration_minutes, time_remaining_seconds, session_status)
+            VALUES (?, ?, 'PRJ 137 Computer Science & Engineering Final Evaluation', ?, ?, 'ACTIVE');
+            """, (session_id, candidate_id, duration_minutes, target_seconds))
+            conn.commit()
+
+            cursor.execute("""
+            SELECT s.*, u.full_name as candidate_name, u.course as candidate_course 
+            FROM exam_sessions s
+            JOIN users u ON s.candidate_id = u.id
+            WHERE s.session_id = ?;
+            """, (session_id,))
+            new_row = cursor.fetchone()
+            return dict(new_row) if new_row else {
+                'session_id': session_id,
+                'candidate_id': candidate_id,
+                'total_duration_minutes': duration_minutes,
+                'time_remaining_seconds': target_seconds,
+                'session_status': 'ACTIVE'
+            }
+
+    def reset_candidate_session(self, candidate_id, duration_minutes=60):
+        """Forces reset of candidate's session timer to full duration (default 60 minutes)."""
+        target_seconds = duration_minutes * 60
+        with self.get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+            UPDATE exam_sessions 
+            SET time_remaining_seconds = ?, 
+                total_duration_minutes = ?, 
+                session_status = 'ACTIVE',
+                start_time = CURRENT_TIMESTAMP,
+                end_time = NULL
+            WHERE candidate_id = ?;
+            """, (target_seconds, duration_minutes, candidate_id))
+            conn.commit()
+            return True
+
     def get_session(self, session_id):
         """Returns exam session metadata."""
         with self.get_connection() as conn:
